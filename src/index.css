@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-turquoise: #0D9488;
+  --color-turquoise-dark: #0F766E;
+  --color-teal-secondary: #14B8A6;
+  --color-navy-deep: #102A43;
+  --color-coral: #FF7A70;
+  --color-coral-dark: #EA5E54;
+  --color-canvas-light: #F0FDFA;
+  --color-surface-light: #FFFFFF;
+  --color-ink-main: #172B3A;
+  --color-ink-muted: #64748B;
+  --color-canvas-dark: #081B25;
+  --color-surface-dark: #102A38;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

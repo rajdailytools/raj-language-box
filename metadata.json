@@ -1,0 +1,6 @@
+{
+  "name": "RajLanguageBox",
+  "description": "Free online language learning, translation, grammar, vocabulary, and text utility tools from the RajToolBox Network.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
