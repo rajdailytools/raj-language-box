@@ -10,6 +10,8 @@ import {
 } from '../data/toolsCatalog';
 import { ToolCard } from '../components/ToolCard';
 import { SeoHead } from '../components/SeoHead';
+import { AdsterraBanner } from '../components/ads/AdsterraBanner';
+import { AdsterraNativeBanner } from '../components/ads/AdsterraNativeBanner';
 
 export function AllToolsPage() {
   const { categorySlug } = useParams<{ categorySlug?: string }>();
@@ -219,6 +221,15 @@ export function AllToolsPage() {
             ))}
           </div>
         )}
+
+        {/* Mobile-only 320x50 banner & Native Banner below the tool directory */}
+        <div className="-mx-4 sm:mx-0 mt-10 md:hidden">
+          <AdsterraBanner unit="banner320x50" slotLabel="Mobile directory banner" />
+        </div>
+
+        <div className="mt-12">
+          <AdsterraNativeBanner />
+        </div>
       </div>
     </>
   );

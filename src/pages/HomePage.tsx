@@ -19,6 +19,8 @@ import {
 import { HeroSearchBar } from '../components/HeroSearchBar';
 import { ToolCard } from '../components/ToolCard';
 import { SeoHead } from '../components/SeoHead';
+import { AdsterraBanner } from '../components/ads/AdsterraBanner';
+import { AdsterraNativeBanner } from '../components/ads/AdsterraNativeBanner';
 
 const HERO_IMG = '/src/assets/images/hero_language_studio_1796713597485.jpg';
 const GLOBAL_IMG = '/src/assets/images/featured_global_languages_1796713599625.jpg';
@@ -217,6 +219,11 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* MOBILE-ONLY 320x50 BANNER BELOW HERO INTRO */}
+      <div className="max-w-7xl mx-auto px-0 sm:px-6 pt-8 md:hidden">
+        <AdsterraBanner unit="banner320x50" slotLabel="Mobile banner advertisement" />
+      </div>
+
       {/* POPULAR TOOLS SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -295,8 +302,13 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* NATIVE BANNER BETWEEN CONTENT SECTIONS */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-14 sm:pt-16">
+        <AdsterraNativeBanner />
+      </div>
+
       {/* WHY CHOOSE RAJLANGUAGEBOX */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-14 sm:pt-16">
         <div className="rounded-3xl bg-white dark:bg-[#102A38] border border-[#102A43]/10 dark:border-white/10 p-6 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 space-y-5">
@@ -387,8 +399,13 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* 300x250 BANNER AFTER HOW IT WORKS */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-14 sm:pt-16">
+        <AdsterraBanner unit="banner300x250" slotLabel="Mid-page banner advertisement" />
+      </div>
+
       {/* USEFUL LANGUAGE LEARNING CONTENT + FAQ */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-14 sm:pt-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5 space-y-4">
             <p className="text-xs font-semibold text-[#0D9488] dark:text-[#14B8A6]">
