@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   Bookmark,
-  Globe,
+  BookOpen,
   Heart,
   Home,
+  Info,
   LayoutGrid,
   Menu,
   Moon,
@@ -28,6 +29,7 @@ const QUICK_CATEGORY_CHIPS = [
   { label: 'Writing Tools', to: '/category/writing-tools', icon: 'PenLine' },
   { label: 'Pronunciation', to: '/category/pronunciation-tools', icon: 'Mic' },
   { label: 'Speaking Tools', to: '/category/speaking-conversation-tools', icon: 'MessageCircle' },
+  { label: 'Language Guides', to: '/guides', icon: 'BookOpen' },
   { label: 'More Tools', to: '/categories', icon: 'LayoutGrid' },
 ];
 
@@ -192,9 +194,10 @@ export function Header() {
                 </p>
                 {[
                   { to: '/', label: 'Home', icon: Home },
-                  { to: '/tools', label: 'All Language Tools', icon: Wrench },
-                  { to: '/categories', label: 'All 15 Categories', icon: LayoutGrid },
-                  { to: '/countries', label: 'Explore by Country', icon: Globe },
+                  { to: '/tools', label: 'Tools', icon: Wrench },
+                  { to: '/categories', label: 'Categories', icon: LayoutGrid },
+                  { to: '/guides', label: 'Guides', icon: BookOpen },
+                  { to: '/about', label: 'About', icon: Info },
                   { to: '/saved', label: `Saved Tools (${favCount})`, icon: Bookmark },
                 ].map(({ to, label, icon: Icon }) => (
                   <Link
@@ -233,9 +236,10 @@ export function Header() {
               <div className="space-y-1 pt-2 border-t border-[#E7DDE0] dark:border-white/10">
                 {[
                   { to: '/about', label: 'About RajLanguageBox' },
+                  { to: '/about-founder', label: 'About Founder' },
                   { to: '/contact', label: 'Contact' },
                   { to: '/privacy-policy', label: 'Privacy Policy' },
-                  { to: '/terms', label: 'Terms of Use' },
+                  { to: '/terms', label: 'Terms and Conditions' },
                   { to: '/disclaimer', label: 'Disclaimer' },
                 ].map((link) => (
                   <Link

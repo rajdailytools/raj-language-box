@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  BookOpen,
   ChevronLeft,
   ChevronRight,
   Cloud,
@@ -16,13 +17,14 @@ import {
   TOOLS_CATALOG,
   getToolsByCategory,
 } from '../data/toolsCatalog';
-import { COUNTRIES } from '../data/countriesData';
+import { GUIDE_CATEGORIES, GUIDES_CATALOG, getGuidesByCategory } from '../data/guides';
 import { GlobalSearchBar } from '../components/GlobalSearchBar';
 import { CircularCategoryOrb } from '../components/CircularCategoryOrb';
 import { CircularToolCard } from '../components/CircularToolCard';
-import { CountryFlag } from '../components/CountryFlag';
 import { HeroIllustration } from '../components/HeroIllustration';
 import { LearnBooksVisual, TranslateLaptopVisual } from '../components/PromoIllustrations';
+import { RajToolBoxNetworkSection } from '../components/RajToolBoxNetworkSection';
+import { ToolIcon } from '../components/ToolIcon';
 import { SeoHead } from '../components/SeoHead';
 import { AdsterraBanner } from '../components/ads/AdsterraBanner';
 import { AdsterraNativeBanner } from '../components/ads/AdsterraNativeBanner';
@@ -97,11 +99,20 @@ export function HomePage() {
     el.scrollTo({ left: (maxScroll * idx) / (totalDots - 1), behavior: 'smooth' });
   };
 
+  useEffect(() => {
+    if (window.location.hash === '#rajtoolbox-network') {
+      const target = document.getElementById('rajtoolbox-network');
+      if (target) {
+        setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 80);
+      }
+    }
+  }, []);
+
   return (
     <>
       <SeoHead
         title="RajLanguageBox – Smart Language Learning & Language Tools Platform"
-        description={`Learn, translate, practice, and improve your language skills with ${TOOLS_CATALOG.length} free tools across ${TOOL_CATEGORIES.length} categories and ${COUNTRIES.length} country hubs on RajLanguageBox.`}
+        description={`Learn, translate, practice, and improve your language skills with ${TOOLS_CATALOG.length} free tools across ${TOOL_CATEGORIES.length} categories and ${GUIDES_CATALOG.length} original language guides on RajLanguageBox.`}
         path="/"
         faqs={HOME_FAQS}
       />
@@ -247,43 +258,56 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. EXPLORE LANGUAGE TOOLS BY COUNTRY (10 COUNTRY CARDS) */}
+      {/* 4. EXPLORE LANGUAGE GUIDES (10 CATEGORIES A–J) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-12">
         <div className="flex items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="w-8 h-8 rounded-full bg-[#800F35] text-white flex items-center justify-center shrink-0 shadow-sm">
-              <Globe className="w-4 h-4" />
+              <BookOpen className="w-4 h-4" />
             </span>
             <h2 className="text-[19px] sm:text-[24px] font-extrabold tracking-tight text-[#252832] dark:text-[#FFF7E8] truncate">
-              Explore Language Tools by Country
+              Explore Language Guides
             </h2>
           </div>
 
           <Link
-            to="/countries"
+            to="/guides"
             className="inline-flex items-center gap-1 px-4 py-1.5 rounded-full bg-white dark:bg-[#24131C] border border-[#E7DDE0] dark:border-white/15 text-xs sm:text-sm font-extrabold text-[#252832] dark:text-[#FFF7E8] shadow-sm hover:border-[#800F35] hover:text-[#800F35] dark:hover:text-[#F2C14E] whitespace-nowrap shrink-0 transition-colors"
           >
-            <span>View All</span>
+            <span>All {GUIDES_CATALOG.length}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5 sm:gap-3">
-          {COUNTRIES.map((country) => (
-            <Link
-              key={country.slug}
-              to={country.path}
-              className="group card-cream-3d rounded-2xl py-3 px-2 flex flex-col items-center justify-center gap-1.5 hover:-translate-y-0.5 hover:border-[#E5A900] transition-all"
-            >
-              <CountryFlag
-                code={country.code}
-                className="w-11 h-7 rounded-md transition-transform group-hover:scale-105"
-              />
-              <span className="text-[12.5px] font-extrabold text-[#252832] dark:text-[#FFF7E8] group-hover:text-[#800F35] dark:group-hover:text-[#F2C14E] truncate max-w-full">
-                {country.name}
-              </span>
-            </Link>
-          ))}
+          {GUIDE_CATEGORIES.map((guideCat) => {
+            const guideCount = getGuidesByCategory(guideCat.id).length;
+            const orbClass =
+              guideCat.tone === 'mustard'
+                ? 'orb-mustard'
+                : guideCat.tone === 'grey'
+                ? 'orb-grey'
+                : 'orb-burgundy';
+            return (
+              <Link
+                key={guideCat.id}
+                to={`/guides?category=${guideCat.id}`}
+                className="group card-cream-3d rounded-2xl py-3 px-2 flex flex-col items-center justify-center gap-1.5 text-center hover:-translate-y-0.5 hover:border-[#E5A900] transition-all"
+              >
+                <span
+                  className={`w-10 h-10 rounded-full ${orbClass} flex items-center justify-center transition-transform group-hover:scale-105`}
+                >
+                  <ToolIcon name={guideCat.iconName} className="w-4 h-4 text-white" />
+                </span>
+                <span className="text-[11.5px] font-extrabold text-[#252832] dark:text-[#FFF7E8] group-hover:text-[#800F35] dark:group-hover:text-[#F2C14E] leading-tight line-clamp-2">
+                  {guideCat.shortName}
+                </span>
+                <span className="text-[10px] font-bold text-[#69717D] dark:text-[#B5A5AC]">
+                  {guideCount} guides
+                </span>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -417,6 +441,9 @@ export function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* 9. EXPLORE THE RAJTOOLBOX NETWORK (26 OFFICIAL WEBSITES) */}
+      <RajToolBoxNetworkSection />
 
       {/* LOWER-PAGE ADSTERRA PLACEMENTS (never blocking hero/search/categories/tools/bottom nav) */}
       <div className="max-w-7xl mx-auto px-0 sm:px-6 pt-12 md:hidden">

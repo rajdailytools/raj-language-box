@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Info, Mail, Send } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, Info, Mail, Send } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
+
+const CONTACT_EMAIL = 'rajdailytools@gmail.com';
 
 export function ContactPage() {
   const [name, setName] = useState('');
@@ -27,11 +29,19 @@ export function ContactPage() {
     setValidatedPreview(true);
   };
 
+  const mailtoSubject = encodeURIComponent(
+    subject.trim() || `Message from ${name.trim() || 'RajLanguageBox visitor'}`
+  );
+  const mailtoBody = encodeURIComponent(
+    `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
+  );
+  const mailtoDraftHref = `mailto:${CONTACT_EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`;
+
   return (
     <>
       <SeoHead
         title="Contact Us – RajLanguageBox | RajToolBox Network"
-        description="Get in touch with RajLanguageBox and founder Raj Singh Sengar for tool suggestions, bug reports, or RajToolBox Network inquiries."
+        description="Get in touch with RajLanguageBox and founder Raj Singh Sengar at rajdailytools@gmail.com for tool suggestions, bug reports, or RajToolBox Network inquiries."
         path="/contact"
         breadcrumbs={[
           { name: 'Home', path: '/' },
@@ -59,7 +69,7 @@ export function ContactPage() {
             Contact Us
           </h1>
           <p className="text-sm sm:text-base text-[#69717D] dark:text-[#C8BBC0] max-w-2xl leading-relaxed">
-            Have a suggestion for a new language utility, spotted a dictionary or verb rule to refine, or want to connect with the RajToolBox Network? Use the form below.
+            Have a suggestion for a new language tool or guide, spotted a correction, or want to reach the RajToolBox Network? Email us directly or prepare your message below.
           </p>
         </header>
 
@@ -74,7 +84,10 @@ export function ContactPage() {
                   id="contact-name"
                   type="text"
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    setValidatedPreview(false);
+                  }}
                   placeholder="Your name"
                   className="w-full h-11 px-3.5 rounded-xl bg-white dark:bg-[#160D12] border border-[#E7DDE0] dark:border-white/15 text-sm text-[#252832] dark:text-white focus:outline-none focus:border-[#E5A900]"
                 />
@@ -88,7 +101,10 @@ export function ContactPage() {
                   id="contact-email"
                   type="email"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setValidatedPreview(false);
+                  }}
                   placeholder="you@example.com"
                   className="w-full h-11 px-3.5 rounded-xl bg-white dark:bg-[#160D12] border border-[#E7DDE0] dark:border-white/15 text-sm text-[#252832] dark:text-white focus:outline-none focus:border-[#E5A900]"
                 />
@@ -103,8 +119,11 @@ export function ContactPage() {
                 id="contact-subject"
                 type="text"
                 value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                placeholder="Tool feedback, feature request, or general inquiry"
+                onChange={(e) => {
+                  setSubject(e.target.value);
+                  setValidatedPreview(false);
+                }}
+                placeholder="Tool feedback, guide suggestion, or general inquiry"
                 className="w-full h-11 px-3.5 rounded-xl bg-white dark:bg-[#160D12] border border-[#E7DDE0] dark:border-white/15 text-sm text-[#252832] dark:text-white focus:outline-none focus:border-[#E5A900]"
               />
             </div>
@@ -117,7 +136,10 @@ export function ContactPage() {
                 id="contact-message"
                 rows={5}
                 value={message}
-                onChange={(e) => setMessage(e.target.value)}
+                onChange={(e) => {
+                  setMessage(e.target.value);
+                  setValidatedPreview(false);
+                }}
                 placeholder="Share your feedback or question..."
                 className="w-full p-3.5 rounded-xl bg-white dark:bg-[#160D12] border border-[#E7DDE0] dark:border-white/15 text-sm text-[#252832] dark:text-white focus:outline-none focus:border-[#E5A900]"
               />
@@ -128,14 +150,24 @@ export function ContactPage() {
             {validatedPreview && (
               <div
                 role="status"
-                className="rounded-2xl bg-[#FFF7E8] dark:bg-[#160D12] border border-[#E5A900]/45 p-4 text-xs sm:text-sm space-y-1.5"
+                className="rounded-2xl bg-[#FFF7E8] dark:bg-[#160D12] border border-[#E5A900]/45 p-4 text-xs sm:text-sm space-y-3"
               >
-                <p className="font-extrabold text-[#800F35] dark:text-[#F2C14E]">
-                  Form Validated — Email Backend Not Yet Connected
-                </p>
-                <p className="text-[#69717D] dark:text-[#C8BBC0] leading-relaxed">
-                  Your message was validated locally, <strong>not transmitted</strong>, because no email delivery backend is currently configured on this deployment.
-                </p>
+                <div className="space-y-1">
+                  <p className="font-extrabold text-[#800F35] dark:text-[#F2C14E]">
+                    Message Validated — Ready to Send via Email
+                  </p>
+                  <p className="text-[#69717D] dark:text-[#C8BBC0] leading-relaxed">
+                    This form validates locally and does not automatically submit to a mail server. Click below to open your validated message in your default email app addressed to{' '}
+                    <strong>{CONTACT_EMAIL}</strong>.
+                  </p>
+                </div>
+                <a
+                  href={mailtoDraftHref}
+                  className="inline-flex items-center gap-2 h-10 px-5 rounded-full btn-mustard-3d text-xs sm:text-sm font-extrabold"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>Open Email Draft to {CONTACT_EMAIL}</span>
+                </a>
               </div>
             )}
 
@@ -144,7 +176,7 @@ export function ContactPage() {
               className="inline-flex items-center gap-2 h-11 px-6 rounded-full btn-burgundy-3d text-sm font-extrabold cursor-pointer"
             >
               <Send className="w-4 h-4" />
-              <span>Validate &amp; Preview Submission</span>
+              <span>Validate &amp; Prepare Message</span>
             </button>
           </form>
 
@@ -153,34 +185,71 @@ export function ContactPage() {
               <div className="flex items-center gap-2.5 text-[#800F35] dark:text-[#F2C14E]">
                 <Mail className="w-5 h-5" />
                 <h2 className="text-base font-extrabold text-[#252832] dark:text-[#FFF7E8]">
-                  Platform Details
+                  Contact Details
                 </h2>
               </div>
-              <dl className="space-y-2 text-sm">
+              <dl className="space-y-2.5 text-sm">
+                <div>
+                  <dt className="text-xs text-[#69717D] dark:text-[#B5A5AC]">Email</dt>
+                  <dd className="font-bold">
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}`}
+                      className="text-[#800F35] dark:text-[#F2C14E] hover:underline break-all"
+                    >
+                      {CONTACT_EMAIL}
+                    </a>
+                  </dd>
+                </div>
                 <div>
                   <dt className="text-xs text-[#69717D] dark:text-[#B5A5AC]">Website</dt>
-                  <dd className="font-bold text-[#252832] dark:text-white">https://rajlanguagebox.online</dd>
+                  <dd className="font-bold text-[#252832] dark:text-white break-all">
+                    https://www.rajlanguagebox.online/
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-xs text-[#69717D] dark:text-[#B5A5AC]">Founder</dt>
-                  <dd className="font-bold text-[#252832] dark:text-white">Raj Singh Sengar</dd>
+                  <dd className="font-bold">
+                    <Link
+                      to="/about-founder"
+                      className="text-[#252832] dark:text-white hover:text-[#800F35] dark:hover:text-[#F2C14E] hover:underline"
+                    >
+                      Raj Singh Sengar (B.Sc. Physics)
+                    </Link>
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-xs text-[#69717D] dark:text-[#B5A5AC]">Parent Network</dt>
-                  <dd className="font-bold text-[#252832] dark:text-white">RajToolBox Network</dd>
+                  <dd className="font-bold">
+                    <a
+                      href="https://www.rajtoolbox.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[#252832] dark:text-white hover:text-[#800F35] dark:hover:text-[#F2C14E] hover:underline"
+                    >
+                      <span>RajToolBox Network</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </dd>
                 </div>
               </dl>
             </div>
 
-            <div className="rounded-3xl bg-[#FFF7E8] dark:bg-[#24131C] border border-[#E7DDE0] dark:border-white/10 p-6 space-y-3">
+            <div className="rounded-3xl bg-[#FFF7E8] dark:bg-[#24131C] border border-[#E7DDE0] dark:border-white/10 p-6 space-y-2.5">
               <div className="flex items-center gap-2 text-[#800F35] dark:text-[#F2C14E]">
                 <Info className="w-5 h-5 shrink-0" />
                 <h2 className="text-base font-extrabold text-[#252832] dark:text-[#FFF7E8]">
-                  Connecting a Real Email Service
+                  Direct Email Recommended
                 </h2>
               </div>
               <p className="text-xs sm:text-sm text-[#69717D] dark:text-[#C8BBC0] leading-relaxed">
-                To deliver form submissions to your inbox in production, connect Formspree, Web3Forms, or a serverless Resend/Nodemailer route via <code className="font-mono text-xs">/api/contact</code> using server-only environment variables.
+                For the fastest delivery, click{' '}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="font-bold text-[#800F35] dark:text-[#F2C14E] hover:underline"
+                >
+                  {CONTACT_EMAIL}
+                </a>{' '}
+                or use the validated form to launch a prefilled draft in your email client.
               </p>
             </div>
           </aside>

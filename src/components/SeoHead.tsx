@@ -5,17 +5,42 @@ export interface BreadcrumbItem {
   path: string;
 }
 
+export interface ArticleSchemaInput {
+  headline: string;
+  description: string;
+  section?: string;
+  authorName?: string;
+  datePublished?: string;
+  dateModified?: string;
+}
+
+export interface FounderProfileInput {
+  name: string;
+  education: string;
+  jobTitle: string;
+  email: string;
+  image: string;
+  orgName: string;
+  orgUrl: string;
+}
+
 export interface SeoHeadProps {
   title: string;
   description: string;
   path?: string;
+  robots?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  ogImage?: string;
   breadcrumbs?: BreadcrumbItem[];
   isToolPage?: boolean;
   toolName?: string;
   faqs?: Array<{ question: string; answer: string }>;
+  article?: ArticleSchemaInput;
+  founderProfile?: FounderProfileInput;
 }
 
-const SITE_DOMAIN = 'https://rajlanguagebox.online';
+const SITE_DOMAIN = 'https://www.rajlanguagebox.online';
+const PARENT_NETWORK_URL = 'https://www.rajtoolbox.com/';
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.querySelector(`meta[${attr}="${key}"]`);
@@ -41,10 +66,15 @@ export function SeoHead({
   title,
   description,
   path = '/',
+  robots = 'index, follow',
+  ogType = 'website',
+  ogImage,
   breadcrumbs,
   isToolPage,
   toolName,
   faqs,
+  article,
+  founderProfile,
 }: SeoHeadProps) {
   useEffect(() => {
     const cleanPath = path.startsWith('/') ? path : `/${path}`;
@@ -52,13 +82,20 @@ export function SeoHead({
 
     document.title = title;
     upsertMeta('name', 'description', description);
+    upsertMeta('name', 'robots', robots);
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:url', canonicalUrl);
-    upsertMeta('property', 'og:type', 'website');
+    upsertMeta('property', 'og:type', ogType);
     upsertMeta('property', 'og:site_name', 'RajLanguageBox');
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
+
+    if (ogImage) {
+      upsertMeta('property', 'og:image', ogImage);
+      upsertMeta('name', 'twitter:image', ogImage);
+    }
+
     upsertCanonical(canonicalUrl);
 
     const graph: Record<string, unknown>[] = [
@@ -66,23 +103,24 @@ export function SeoHead({
         '@type': 'Organization',
         '@id': `${SITE_DOMAIN}/#organization`,
         name: 'RajLanguageBox',
-        url: SITE_DOMAIN,
+        url: `${SITE_DOMAIN}/`,
+        email: 'rajdailytools@gmail.com',
         parentOrganization: {
           '@type': 'Organization',
           name: 'RajToolBox Network',
+          url: PARENT_NETWORK_URL,
         },
         founder: {
-          '@type': 'Person',
-          name: 'Raj Singh Sengar',
+          '@id': `${SITE_DOMAIN}/about-founder/#person`,
         },
       },
       {
         '@type': 'WebSite',
         '@id': `${SITE_DOMAIN}/#website`,
-        url: SITE_DOMAIN,
+        url: `${SITE_DOMAIN}/`,
         name: 'RajLanguageBox',
         description:
-          'Free online language learning, translation, grammar, vocabulary, and text utility tools from the RajToolBox Network.',
+          'Free online language learning guides, translation, grammar, vocabulary, and text utility tools from the RajToolBox Network.',
         publisher: { '@id': `${SITE_DOMAIN}/#organization` },
       },
     ];
@@ -94,7 +132,7 @@ export function SeoHead({
           '@type': 'ListItem',
           position: idx + 1,
           name: crumb.name,
-          item: `${SITE_DOMAIN}${crumb.path}`,
+          item: `${SITE_DOMAIN}${crumb.path.startsWith('/') ? crumb.path : `/${crumb.path}`}`,
         })),
       });
     }
@@ -112,6 +150,56 @@ export function SeoHead({
           price: '0',
           priceCurrency: 'USD',
         },
+      });
+    }
+
+    if (article) {
+      graph.push({
+        '@type': 'Article',
+        headline: article.headline,
+        description: article.description,
+        mainEntityOfPage: canonicalUrl,
+        articleSection: article.section || 'Language Guides',
+        author: {
+          '@type': 'Person',
+          name: article.authorName || 'Raj Singh Sengar',
+          url: `${SITE_DOMAIN}/about-founder`,
+        },
+        publisher: { '@id': `${SITE_DOMAIN}/#organization` },
+        ...(article.datePublished ? { datePublished: article.datePublished } : {}),
+        ...(article.dateModified ? { dateModified: article.dateModified } : {}),
+      });
+    }
+
+    if (founderProfile) {
+      const personId = `${SITE_DOMAIN}/about-founder/#person`;
+      graph.push({
+        '@type': 'Person',
+        '@id': personId,
+        name: founderProfile.name,
+        jobTitle: founderProfile.jobTitle,
+        email: `mailto:${founderProfile.email}`,
+        image: founderProfile.image,
+        url: canonicalUrl,
+        alumniOf: undefined,
+        hasCredential: {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'degree',
+          name: founderProfile.education,
+        },
+        worksFor: {
+          '@type': 'Organization',
+          name: founderProfile.orgName,
+          url: founderProfile.orgUrl,
+        },
+      });
+      graph.push({
+        '@type': 'ProfilePage',
+        '@id': `${canonicalUrl}#profilepage`,
+        url: canonicalUrl,
+        name: title,
+        description,
+        mainEntity: { '@id': personId },
       });
     }
 
@@ -141,7 +229,7 @@ export function SeoHead({
       '@context': 'https://schema.org',
       '@graph': graph,
     });
-  }, [title, description, path, breadcrumbs, isToolPage, toolName, faqs]);
+  }, [title, description, path, robots, ogType, ogImage, breadcrumbs, isToolPage, toolName, faqs, article, founderProfile]);
 
   return null;
 }

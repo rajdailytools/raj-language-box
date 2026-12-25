@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { TOOL_CATEGORIES, TOOLS_CATALOG } from '../src/data/toolsCatalog';
-import { COUNTRIES } from '../src/data/countriesData';
+import { GUIDES_CATALOG } from '../src/data/guides';
 
-const SITE_URL = 'https://rajlanguagebox.online';
+const SITE_URL = 'https://www.rajlanguagebox.online';
 const TODAY = new Date().toISOString().split('T')[0];
 
 function normalizeUrl(route: string): string {
@@ -21,9 +21,10 @@ const entries: UrlEntry[] = [
   { loc: normalizeUrl('/'), priority: '1.0', changefreq: 'weekly' },
   { loc: normalizeUrl('/tools'), priority: '0.95', changefreq: 'weekly' },
   { loc: normalizeUrl('/categories'), priority: '0.9', changefreq: 'weekly' },
-  { loc: normalizeUrl('/countries'), priority: '0.85', changefreq: 'monthly' },
+  { loc: normalizeUrl('/guides'), priority: '0.9', changefreq: 'weekly' },
+  { loc: normalizeUrl('/about'), priority: '0.7', changefreq: 'monthly' },
+  { loc: normalizeUrl('/about-founder'), priority: '0.75', changefreq: 'monthly' },
   { loc: normalizeUrl('/saved'), priority: '0.5', changefreq: 'monthly' },
-  { loc: normalizeUrl('/about'), priority: '0.6', changefreq: 'monthly' },
   { loc: normalizeUrl('/contact'), priority: '0.6', changefreq: 'monthly' },
   { loc: normalizeUrl('/privacy-policy'), priority: '0.4', changefreq: 'yearly' },
   { loc: normalizeUrl('/disclaimer'), priority: '0.4', changefreq: 'yearly' },
@@ -38,18 +39,18 @@ for (const category of TOOL_CATEGORIES) {
   });
 }
 
-for (const country of COUNTRIES) {
-  entries.push({
-    loc: normalizeUrl(country.path),
-    priority: '0.8',
-    changefreq: 'monthly',
-  });
-}
-
 for (const tool of TOOLS_CATALOG) {
   entries.push({
     loc: normalizeUrl(tool.path),
     priority: tool.featured || tool.popular ? '0.9' : '0.8',
+    changefreq: 'monthly',
+  });
+}
+
+for (const guide of GUIDES_CATALOG) {
+  entries.push({
+    loc: normalizeUrl(`/guides/${guide.slug}`),
+    priority: '0.8',
     changefreq: 'monthly',
   });
 }
@@ -87,5 +88,5 @@ fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), xmlLines.join('\n'), 'utf8
 fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf8');
 
 console.log(
-  `Generated public/sitemap.xml (${uniqueEntries.length} URLs: ${TOOL_CATEGORIES.length} categories, ${COUNTRIES.length} countries, ${TOOLS_CATALOG.length} tools) and public/robots.txt`
+  `Generated public/sitemap.xml (${uniqueEntries.length} URLs: ${TOOL_CATEGORIES.length} categories, ${TOOLS_CATALOG.length} tools, ${GUIDES_CATALOG.length} guides) and public/robots.txt`
 );

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { TOOLS_CATALOG, TOOL_CATEGORIES, getCategoryName } from '../data/toolsCatalog';
-import { COUNTRIES } from '../data/countriesData';
+import { GUIDES_CATALOG } from '../data/guides';
 import { ToolIcon } from './ToolIcon';
 
 interface SearchModalProps {
@@ -49,12 +49,12 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
     ).slice(0, 4);
   }, [trimmed]);
 
-  const matchingCountries = useMemo(() => {
+  const matchingGuides = useMemo(() => {
     if (!trimmed) return [];
-    return COUNTRIES.filter(
-      (c) =>
-        c.name.toLowerCase().includes(trimmed) ||
-        c.primaryLanguages.some((l) => l.toLowerCase().includes(trimmed))
+    return GUIDES_CATALOG.filter(
+      (g) =>
+        g.title.toLowerCase().includes(trimmed) ||
+        g.summary.toLowerCase().includes(trimmed)
     ).slice(0, 4);
   }, [trimmed]);
 
@@ -76,7 +76,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search tools, categories, languages, or countries..."
+            placeholder="Search tools, categories, languages, or guides..."
             className="flex-1 bg-transparent text-[15px] text-[#252832] dark:text-[#FFF7E8] placeholder:text-[#69717D] focus:outline-none"
           />
           <button
@@ -115,20 +115,28 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
             </div>
           )}
 
-          {matchingCountries.length > 0 && (
+          {matchingGuides.length > 0 && (
             <div>
               <p className="px-3 pb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#69717D] dark:text-[#B5A5AC]">
-                Countries
+                Language Guides
               </p>
-              <div className="flex flex-wrap gap-2 px-3">
-                {matchingCountries.map((country) => (
+              <div className="space-y-1">
+                {matchingGuides.map((guide) => (
                   <Link
-                    key={country.slug}
-                    to={country.path}
+                    key={guide.slug}
+                    to={`/guides/${guide.slug}`}
                     onClick={onClose}
-                    className="px-3 py-1.5 rounded-full text-xs font-bold bg-[#FFF7E8] dark:bg-[#2E1823] text-[#800F35] dark:text-[#F2C14E] border border-[#E7DDE0] dark:border-white/10"
+                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl hover:bg-[#FFF7E8] dark:hover:bg-white/5 transition-colors"
                   >
-                    {country.name}
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-[#252832] dark:text-[#FFF7E8] truncate">
+                        {guide.title}
+                      </p>
+                      <p className="text-xs text-[#69717D] dark:text-[#B5A5AC] truncate">
+                        {guide.summary}
+                      </p>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-[#800F35] dark:text-[#F2C14E] shrink-0" />
                   </Link>
                 ))}
               </div>

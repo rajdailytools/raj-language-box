@@ -245,6 +245,7 @@ export function TranslatorWorkspace({ mode }: TranslatorWorkspaceProps) {
           </label>
           <textarea
             id="translator-input"
+            dir="auto"
             rows={7}
             maxLength={5000}
             value={inputText}
@@ -305,7 +306,10 @@ export function TranslatorWorkspace({ mode }: TranslatorWorkspaceProps) {
               </div>
             ) : result ? (
               <div className="space-y-3">
-                <p className="text-base sm:text-lg text-[#252832] dark:text-white leading-relaxed whitespace-pre-wrap">
+                <p
+                  dir="auto"
+                  className="text-base sm:text-lg text-[#252832] dark:text-white leading-relaxed whitespace-pre-wrap"
+                >
                   {result.translatedText}
                 </p>
                 {result.transliteration && (

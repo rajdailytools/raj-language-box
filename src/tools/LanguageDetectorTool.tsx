@@ -61,6 +61,7 @@ export function LanguageDetectorTool() {
         </label>
         <textarea
           id="detect-input"
+          dir="auto"
           rows={5}
           value={text}
           onChange={(e) => setText(e.target.value)}

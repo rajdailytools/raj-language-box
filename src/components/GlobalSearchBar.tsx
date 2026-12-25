@@ -9,13 +9,11 @@ import {
   getAllSupportedLanguages,
   getCategoryName,
 } from '../data/toolsCatalog';
-import { COUNTRIES } from '../data/countriesData';
 import { ToolIcon } from './ToolIcon';
 
 export interface ToolFilterState {
   query: string;
   category: ToolCategoryId | 'all';
-  country: string;
   language: string;
   toolType: ToolType | 'all';
 }
@@ -76,7 +74,6 @@ export function GlobalSearchBar({
   const [internalQuery, setInternalQuery] = useState(value?.query ?? '');
   const [internalFilters, setInternalFilters] = useState<Omit<ToolFilterState, 'query'>>({
     category: value?.category ?? 'all',
-    country: value?.country ?? 'all',
     language: value?.language ?? 'all',
     toolType: value?.toolType ?? 'all',
   });
@@ -99,7 +96,6 @@ export function GlobalSearchBar({
       if (patch.query !== undefined) setInternalQuery(patch.query);
       setInternalFilters({
         category: next.category,
-        country: next.country,
         language: next.language,
         toolType: next.toolType,
       });
@@ -118,7 +114,6 @@ export function GlobalSearchBar({
 
   const activeFilterCount =
     (activeState.category !== 'all' ? 1 : 0) +
-    (activeState.country !== 'all' ? 1 : 0) +
     (activeState.language !== 'all' ? 1 : 0) +
     (activeState.toolType !== 'all' ? 1 : 0);
 
@@ -126,7 +121,6 @@ export function GlobalSearchBar({
     const q = activeState.query.trim().toLowerCase();
     return TOOLS_CATALOG.filter((tool) => {
       if (activeState.category !== 'all' && !tool.categories.includes(activeState.category)) return false;
-      if (activeState.country !== 'all' && !tool.countries.includes(activeState.country)) return false;
       if (
         activeState.language !== 'all' &&
         !tool.languages.some((l) => l.toLowerCase() === activeState.language.toLowerCase())
@@ -155,7 +149,6 @@ export function GlobalSearchBar({
       const params = new URLSearchParams();
       if (activeState.query.trim()) params.set('q', activeState.query.trim());
       if (activeState.category !== 'all') params.set('category', activeState.category);
-      if (activeState.country !== 'all') params.set('country', activeState.country);
       if (activeState.language !== 'all') params.set('language', activeState.language);
       if (activeState.toolType !== 'all') params.set('type', activeState.toolType);
       setShowDropdown(false);
@@ -181,7 +174,6 @@ export function GlobalSearchBar({
     updateState({
       query: '',
       category: 'all',
-      country: 'all',
       language: 'all',
       toolType: 'all',
     });
@@ -338,7 +330,7 @@ export function GlobalSearchBar({
       {/* Expandable Multi-Filter Panel */}
       {showFilters && (
         <div className="mt-3 p-4 sm:p-5 rounded-3xl card-cream-3d">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <label className="block">
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#69717D] dark:text-[#B5A5AC]">
                 Category
@@ -352,24 +344,6 @@ export function GlobalSearchBar({
                 {TOOL_CATEGORIES.map((cat) => (
                   <option key={cat.id} value={cat.id}>
                     {cat.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="block">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#69717D] dark:text-[#B5A5AC]">
-                Country
-              </span>
-              <select
-                value={activeState.country}
-                onChange={(e) => updateState({ country: e.target.value })}
-                className="mt-1 w-full h-10 px-3 rounded-xl bg-white dark:bg-[#160D12] border border-[#E7DDE0] dark:border-white/15 text-sm font-semibold text-[#252832] dark:text-[#FFF7E8] focus:outline-none focus:ring-2 focus:ring-[#E5A900]"
-              >
-                <option value="all">All Countries ({COUNTRIES.length})</option>
-                {COUNTRIES.map((c) => (
-                  <option key={c.slug} value={c.slug}>
-                    {c.name}
                   </option>
                 ))}
               </select>
@@ -447,16 +421,6 @@ export function GlobalSearchBar({
               className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-[#800F35] text-white cursor-pointer"
             >
               <span>{getCategoryName(activeState.category)}</span>
-              <X className="w-3 h-3" />
-            </button>
-          )}
-          {activeState.country !== 'all' && (
-            <button
-              type="button"
-              onClick={() => updateState({ country: 'all' })}
-              className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-[#E5A900] text-[#44081E] cursor-pointer"
-            >
-              <span>{COUNTRIES.find((c) => c.slug === activeState.country)?.name ?? activeState.country}</span>
               <X className="w-3 h-3" />
             </button>
           )}

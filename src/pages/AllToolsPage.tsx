@@ -22,7 +22,6 @@ export function AllToolsPage() {
   const [filters, setFilters] = useState<ToolFilterState>({
     query: searchParams.get('q') ?? '',
     category: (resolvedInitialCat as ToolCategoryId) || 'all',
-    country: searchParams.get('country') ?? 'all',
     language: searchParams.get('language') ?? 'all',
     toolType: (searchParams.get('type') as ToolType) || 'all',
   });
@@ -31,7 +30,6 @@ export function AllToolsPage() {
     const q = filters.query.trim().toLowerCase();
     return TOOLS_CATALOG.filter((tool) => {
       if (filters.category !== 'all' && !tool.categories.includes(filters.category)) return false;
-      if (filters.country !== 'all' && !tool.countries.includes(filters.country)) return false;
       if (
         filters.language !== 'all' &&
         !tool.languages.some((l) => l.toLowerCase() === filters.language.toLowerCase())
@@ -79,7 +77,7 @@ export function AllToolsPage() {
             All Language Tools
           </h1>
           <p className="text-sm sm:text-base text-[#69717D] dark:text-[#C8BBC0] max-w-2xl">
-            Filter by category, country, language, or tool type to jump right into the workspace you need.
+            Filter by category, language, or tool type to jump right into the workspace you need.
           </p>
         </header>
 
@@ -135,7 +133,7 @@ export function AllToolsPage() {
             <button
               type="button"
               onClick={() =>
-                setFilters({ query: '', category: 'all', country: 'all', language: 'all', toolType: 'all' })
+                setFilters({ query: '', category: 'all', language: 'all', toolType: 'all' })
               }
               className="px-5 py-2 rounded-full btn-mustard-3d text-xs font-extrabold cursor-pointer"
             >
