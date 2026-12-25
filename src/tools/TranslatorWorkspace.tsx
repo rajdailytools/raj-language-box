@@ -134,12 +134,12 @@ export function TranslatorWorkspace({ mode }: TranslatorWorkspaceProps) {
       {providerStatus && !providerStatus.configured && (
         <div
           role="status"
-          className="rounded-xl bg-[#FF7A70]/10 dark:bg-[#FF7A70]/15 border border-[#FF7A70]/35 px-4 py-3 text-xs sm:text-sm text-[#102A43] dark:text-slate-100 flex items-start gap-2.5"
+          className="rounded-xl bg-[#FF7A70]/10 dark:bg-[#FF7A70]/15 border border-[#FF7A70]/35 px-4 py-3 text-xs sm:text-sm text-[#252832] dark:text-slate-100 flex items-start gap-2.5"
         >
           <AlertCircle className="w-4 h-4 text-[#EA5E54] dark:text-[#FF7A70] shrink-0 mt-0.5" />
           <div>
             <p className="font-semibold">Backend Translation Provider Not Configured</p>
-            <p className="text-[#64748B] dark:text-slate-300 mt-0.5">
+            <p className="text-[#69717D] dark:text-slate-300 mt-0.5">
               Live translation requires a server-side provider (such as <code className="font-mono text-xs">GEMINI_API_KEY</code> in your server environment). RajLanguageBox will never generate fake translations when no provider is connected.
             </p>
           </div>
@@ -151,12 +151,12 @@ export function TranslatorWorkspace({ mode }: TranslatorWorkspaceProps) {
         <div>
           <label
             htmlFor="source-lang"
-            className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1.5"
+            className="block text-xs font-semibold text-[#69717D] dark:text-slate-400 mb-1.5"
           >
             Source Language
           </label>
           {isLockedPair ? (
-            <div className="h-11 px-4 rounded-xl bg-[#F0FDFA] dark:bg-[#081B25] border border-[#102A43]/12 dark:border-white/12 flex items-center text-sm font-semibold text-[#102A43] dark:text-white">
+            <div className="h-11 px-4 rounded-xl bg-[#FFF7E8] dark:bg-[#160D12] border border-[#252832]/12 dark:border-white/12 flex items-center text-sm font-semibold text-[#252832] dark:text-white">
               {LANGUAGES.find((l) => l.code === sourceLang)?.label || sourceLang}
             </div>
           ) : (
@@ -164,7 +164,7 @@ export function TranslatorWorkspace({ mode }: TranslatorWorkspaceProps) {
               id="source-lang"
               value={sourceLang}
               onChange={(e) => setSourceLang(e.target.value)}
-              className="w-full h-11 px-3.5 rounded-xl bg-[#F0FDFA] dark:bg-[#081B25] border border-[#102A43]/15 dark:border-white/15 text-sm font-semibold text-[#102A43] dark:text-white focus:outline-none focus:border-[#0D9488]"
+              className="w-full h-11 px-3.5 rounded-xl bg-[#FFF7E8] dark:bg-[#160D12] border border-[#252832]/15 dark:border-white/15 text-sm font-semibold text-[#252832] dark:text-white focus:outline-none focus:border-[#800F35]"
             >
               <option value="auto">Auto-Detect Language</option>
               {LANGUAGES.map((lang) => (
@@ -182,7 +182,7 @@ export function TranslatorWorkspace({ mode }: TranslatorWorkspaceProps) {
             onClick={handleSwap}
             aria-label="Swap source and target languages"
             title="Swap languages"
-            className="w-11 h-11 rounded-xl border border-[#102A43]/15 dark:border-white/15 bg-white dark:bg-[#081B25] text-[#0D9488] dark:text-[#14B8A6] hover:bg-[#0D9488] hover:text-white hover:border-[#0D9488] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-11 h-11 rounded-xl border border-[#252832]/15 dark:border-white/15 bg-white dark:bg-[#160D12] text-[#800F35] dark:text-[#E5A900] hover:bg-[#800F35] hover:text-white hover:border-[#800F35] flex items-center justify-center transition-colors cursor-pointer"
           >
             <ArrowLeftRight className="w-4 h-4" />
           </button>
@@ -191,12 +191,12 @@ export function TranslatorWorkspace({ mode }: TranslatorWorkspaceProps) {
         <div>
           <label
             htmlFor="target-lang"
-            className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1.5"
+            className="block text-xs font-semibold text-[#69717D] dark:text-slate-400 mb-1.5"
           >
             Target Language
           </label>
           {isLockedPair ? (
-            <div className="h-11 px-4 rounded-xl bg-[#F0FDFA] dark:bg-[#081B25] border border-[#102A43]/12 dark:border-white/12 flex items-center text-sm font-semibold text-[#102A43] dark:text-white">
+            <div className="h-11 px-4 rounded-xl bg-[#FFF7E8] dark:bg-[#160D12] border border-[#252832]/12 dark:border-white/12 flex items-center text-sm font-semibold text-[#252832] dark:text-white">
               {LANGUAGES.find((l) => l.code === targetLang)?.label || targetLang}
             </div>
           ) : (
@@ -204,7 +204,7 @@ export function TranslatorWorkspace({ mode }: TranslatorWorkspaceProps) {
               id="target-lang"
               value={targetLang}
               onChange={(e) => setTargetLang(e.target.value)}
-              className="w-full h-11 px-3.5 rounded-xl bg-[#F0FDFA] dark:bg-[#081B25] border border-[#102A43]/15 dark:border-white/15 text-sm font-semibold text-[#102A43] dark:text-white focus:outline-none focus:border-[#0D9488]"
+              className="w-full h-11 px-3.5 rounded-xl bg-[#FFF7E8] dark:bg-[#160D12] border border-[#252832]/15 dark:border-white/15 text-sm font-semibold text-[#252832] dark:text-white focus:outline-none focus:border-[#800F35]"
             >
               {LANGUAGES.map((lang) => (
                 <option key={lang.code} value={lang.code}>
@@ -218,7 +218,7 @@ export function TranslatorWorkspace({ mode }: TranslatorWorkspaceProps) {
 
       {/* Quick sample pills (interactive buttons) */}
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="text-[#64748B] dark:text-slate-400 font-medium">Try a sample:</span>
+        <span className="text-[#69717D] dark:text-slate-400 font-medium">Try a sample:</span>
         {SAMPLES[mode].map((sample) => (
           <button
             key={sample.label}
@@ -227,7 +227,7 @@ export function TranslatorWorkspace({ mode }: TranslatorWorkspaceProps) {
               setInputText(sample.text);
               setError(null);
             }}
-            className="px-3 py-1.5 rounded-lg bg-[#F0FDFA] dark:bg-[#081B25] border border-[#0D9488]/20 text-[#0D9488] dark:text-[#14B8A6] hover:bg-[#0D9488] hover:text-white font-medium transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#FFF7E8] dark:bg-[#160D12] border border-[#800F35]/20 text-[#800F35] dark:text-[#E5A900] hover:bg-[#800F35] hover:text-white font-medium transition-colors cursor-pointer"
           >
             {sample.label}
           </button>
@@ -239,7 +239,7 @@ export function TranslatorWorkspace({ mode }: TranslatorWorkspaceProps) {
         <div className="flex flex-col">
           <label
             htmlFor="translator-input"
-            className="text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1.5"
+            className="text-xs font-semibold text-[#69717D] dark:text-slate-400 mb-1.5"
           >
             Input Text
           </label>
@@ -254,9 +254,9 @@ export function TranslatorWorkspace({ mode }: TranslatorWorkspaceProps) {
                 ? 'यहाँ हिन्दी टेक्स्ट लिखें या पेस्ट करें...'
                 : 'Type or paste your text here to translate...'
             }
-            className="w-full rounded-xl bg-[#F0FDFA]/60 dark:bg-[#081B25] border border-[#102A43]/15 dark:border-white/15 p-4 text-sm sm:text-base text-[#172B3A] dark:text-white placeholder:text-[#64748B] dark:placeholder:text-slate-500 focus:outline-none focus:border-[#0D9488] focus:ring-3 focus:ring-[#0D9488]/15 resize-y"
+            className="w-full rounded-xl bg-[#FFF7E8]/60 dark:bg-[#160D12] border border-[#252832]/15 dark:border-white/15 p-4 text-sm sm:text-base text-[#252832] dark:text-white placeholder:text-[#69717D] dark:placeholder:text-slate-500 focus:outline-none focus:border-[#800F35] focus:ring-3 focus:ring-[#800F35]/15 resize-y"
           />
-          <div className="mt-2.5 flex items-center justify-between text-xs text-[#64748B] dark:text-slate-400 tabular-nums">
+          <div className="mt-2.5 flex items-center justify-between text-xs text-[#69717D] dark:text-slate-400 tabular-nums">
             <span>
               {charCount.toLocaleString()} / 5,000 chars · {wordCount.toLocaleString()} words
             </span>
@@ -264,7 +264,7 @@ export function TranslatorWorkspace({ mode }: TranslatorWorkspaceProps) {
               type="button"
               onClick={handleClear}
               disabled={!inputText && !result}
-              className="inline-flex items-center gap-1.5 font-semibold text-[#64748B] hover:text-[#EA5E54] disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#69717D] hover:text-[#EA5E54] disabled:opacity-40 cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>Clear</span>
@@ -274,11 +274,11 @@ export function TranslatorWorkspace({ mode }: TranslatorWorkspaceProps) {
 
         <div className="flex flex-col">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-xs font-semibold text-[#64748B] dark:text-slate-400">
+            <span className="text-xs font-semibold text-[#69717D] dark:text-slate-400">
               Translation Result
             </span>
             {result?.detectedSourceLanguage && (
-              <span className="text-xs font-medium text-[#0D9488] dark:text-[#14B8A6]">
+              <span className="text-xs font-medium text-[#800F35] dark:text-[#E5A900]">
                 Source: {result.detectedSourceLanguage}
               </span>
             )}
@@ -286,10 +286,10 @@ export function TranslatorWorkspace({ mode }: TranslatorWorkspaceProps) {
 
           <div
             aria-live="polite"
-            className="flex-1 min-h-[188px] rounded-xl bg-[#F0FDFA] dark:bg-[#081B25] border border-[#102A43]/12 dark:border-white/12 p-4 flex flex-col justify-between"
+            className="flex-1 min-h-[188px] rounded-xl bg-[#FFF7E8] dark:bg-[#160D12] border border-[#252832]/12 dark:border-white/12 p-4 flex flex-col justify-between"
           >
             {loading ? (
-              <div className="flex-1 flex flex-col items-center justify-center gap-2 text-[#0D9488] dark:text-[#14B8A6] py-8">
+              <div className="flex-1 flex flex-col items-center justify-center gap-2 text-[#800F35] dark:text-[#E5A900] py-8">
                 <Loader2 className="w-6 h-6 animate-spin" />
                 <span className="text-sm font-medium">Translating to {targetLang}...</span>
               </div>
@@ -298,35 +298,35 @@ export function TranslatorWorkspace({ mode }: TranslatorWorkspaceProps) {
                 <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold">Translation Unavailable</p>
-                  <p className="text-xs sm:text-sm text-[#64748B] dark:text-slate-300 mt-1">
+                  <p className="text-xs sm:text-sm text-[#69717D] dark:text-slate-300 mt-1">
                     {error}
                   </p>
                 </div>
               </div>
             ) : result ? (
               <div className="space-y-3">
-                <p className="text-base sm:text-lg text-[#102A43] dark:text-white leading-relaxed whitespace-pre-wrap">
+                <p className="text-base sm:text-lg text-[#252832] dark:text-white leading-relaxed whitespace-pre-wrap">
                   {result.translatedText}
                 </p>
                 {result.transliteration && (
-                  <div className="pt-3 border-t border-[#102A43]/10 dark:border-white/10">
-                    <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-0.5">
+                  <div className="pt-3 border-t border-[#252832]/10 dark:border-white/10">
+                    <p className="text-xs font-semibold text-[#69717D] dark:text-slate-400 mb-0.5">
                       Pronunciation Guide
                     </p>
-                    <p className="text-sm text-[#0D9488] dark:text-[#14B8A6] italic">
+                    <p className="text-sm text-[#800F35] dark:text-[#E5A900] italic">
                       {result.transliteration}
                     </p>
                   </div>
                 )}
               </div>
             ) : (
-              <p className="text-sm text-[#64748B] dark:text-slate-400">
+              <p className="text-sm text-[#69717D] dark:text-slate-400">
                 Your translated {targetLang} text will appear here after you click Translate.
               </p>
             )}
 
-            <div className="mt-4 pt-3 border-t border-[#102A43]/8 dark:border-white/8 flex items-center justify-between gap-2">
-              <span className="text-xs text-[#64748B] dark:text-slate-400 truncate">
+            <div className="mt-4 pt-3 border-t border-[#252832]/8 dark:border-white/8 flex items-center justify-between gap-2">
+              <span className="text-xs text-[#69717D] dark:text-slate-400 truncate">
                 {result ? `Provider: ${result.provider}` : 'Ready'}
               </span>
               <CopyButton
@@ -346,7 +346,7 @@ export function TranslatorWorkspace({ mode }: TranslatorWorkspaceProps) {
           type="button"
           onClick={handleTranslate}
           disabled={loading || !inputText.trim()}
-          className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] disabled:opacity-50 text-white text-sm font-semibold transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#800F35] hover:bg-[#570D28] disabled:opacity-50 text-white text-sm font-semibold transition-colors cursor-pointer"
         >
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
           <span>

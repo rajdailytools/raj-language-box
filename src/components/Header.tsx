@@ -1,133 +1,256 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import {
+  Bookmark,
+  Globe,
+  Heart,
+  Home,
+  LayoutGrid,
+  Menu,
+  Moon,
+  Search,
+  Sun,
+  Wrench,
+  X,
+} from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { SearchModal } from './SearchModal';
+import { ToolIcon } from './ToolIcon';
+import { TOOL_CATEGORIES } from '../data/toolsCatalog';
 import { useTheme } from '../hooks/useTheme';
+import { useFavorites } from '../hooks/useFavorites';
 
-const NAV_ITEMS = [
-  { label: 'Home', to: '/' },
-  { label: 'All Tools', to: '/tools' },
-  { label: 'Translation Tools', to: '/tools/category/translation' },
-  { label: 'English Tools', to: '/tools/category/english-learning' },
-  { label: 'Grammar Tools', to: '/tools/category/grammar' },
-  { label: 'Vocabulary Tools', to: '/tools/category/vocabulary' },
-  { label: 'Text Tools', to: '/tools/category/text-utilities' },
-  { label: 'About Us', to: '/about' },
-  { label: 'Contact', to: '/contact' },
+const QUICK_CATEGORY_CHIPS = [
+  { label: 'Language Tools', to: '/tools', icon: 'Languages' },
+  { label: 'Translation Tools', to: '/category/translation-tools', icon: 'ArrowLeftRight' },
+  { label: 'Grammar Tools', to: '/category/grammar-tools', icon: 'BookOpen' },
+  { label: 'Vocabulary Tools', to: '/category/vocabulary-tools', icon: 'BookMarked' },
+  { label: 'Writing Tools', to: '/category/writing-tools', icon: 'PenLine' },
+  { label: 'Pronunciation', to: '/category/pronunciation-tools', icon: 'Mic' },
+  { label: 'Speaking Tools', to: '/category/speaking-conversation-tools', icon: 'MessageCircle' },
+  { label: 'More Tools', to: '/categories', icon: 'LayoutGrid' },
 ];
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const { count: favCount } = useFavorites();
+  const { pathname } = useLocation();
   const [searchOpen, setSearchOpen] = useState(false);
-  const location = useLocation();
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
-    setMobileOpen(false);
-  }, [location.pathname]);
+    setDrawerOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
-    const handleShortcut = (e: KeyboardEvent) => {
+    const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setSearchOpen((prev) => !prev);
+        setSearchOpen(true);
+      } else if (e.key === 'Escape') {
+        setDrawerOpen(false);
       }
     };
-    window.addEventListener('keydown', handleShortcut);
-    return () => window.removeEventListener('keydown', handleShortcut);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#081B25]/95 backdrop-blur-md border-b border-[#102A43]/10 dark:border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <Link
-            to="/"
-            aria-label="RajLanguageBox Home"
-            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] rounded-lg shrink-0"
+      <header className="sticky top-0 z-30 bg-[#FFFDF9]/95 dark:bg-[#1A0E14]/95 backdrop-blur-md border-b border-[#E7DDE0] dark:border-white/10 shadow-[0_4px_20px_rgba(87,13,40,0.06)]">
+        {/* Top Row: Sweeping Left Accent + Hamburger + Centered Logo + Action Buttons */}
+        <div className="relative overflow-hidden">
+          {/* Decorative sweeping top-left burgundy & mustard accent */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 260 90"
+            preserveAspectRatio="none"
+            className="pointer-events-none hidden sm:block absolute left-0 top-0 h-full w-40 md:w-52 opacity-95"
           >
-            <BrandLogo />
-          </Link>
+            <path d="M0 0 H155 Q110 55 0 90 Z" fill="#800F35" />
+            <path d="M155 0 H188 Q135 62 0 90 Q112 52 155 0 Z" fill="#E5A900" />
+          </svg>
 
-          <nav
-            aria-label="Primary Navigation"
-            className="hidden xl:flex items-center gap-5 text-[13px] font-semibold text-[#172B3A] dark:text-slate-200"
-          >
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/' || item.to === '/tools'}
-                className={({ isActive }) =>
-                  `whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#0D9488] dark:hover:text-[#14B8A6] ${
-                    isActive
-                      ? 'text-[#0D9488] dark:text-[#14B8A6] underline underline-offset-8 decoration-2'
-                      : ''
-                  }`
-                }
+          <div className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-[74px] flex items-center justify-between gap-2 sm:gap-4">
+            {/* Left: 3D Deep Burgundy Hamburger */}
+            <div className="flex items-center shrink-0">
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(true)}
+                aria-label="Open navigation menu"
+                aria-expanded={drawerOpen}
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full btn-burgundy-3d flex items-center justify-center cursor-pointer"
               >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
+                <Menu className="w-5 h-5" />
+              </button>
+            </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              aria-label="Search tools"
-              className="inline-flex items-center gap-2 h-10 px-3 sm:px-3.5 rounded-xl border border-[#102A43]/12 dark:border-white/15 bg-[#F0FDFA] dark:bg-[#102A38] text-[#172B3A] dark:text-slate-200 hover:border-[#0D9488] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Search className="w-4 h-4 text-[#0D9488] dark:text-[#14B8A6]" />
-              <span className="hidden sm:inline">Search</span>
-            </button>
+            {/* Center: Brand Logo */}
+            <div className="flex-1 flex items-center justify-center min-w-0 px-1">
+              <BrandLogo centered />
+            </div>
 
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="w-10 h-10 rounded-xl border border-[#102A43]/12 dark:border-white/15 bg-white dark:bg-[#102A38] text-[#102A43] dark:text-amber-300 hover:border-[#0D9488] flex items-center justify-center transition-colors shrink-0 cursor-pointer"
-            >
-              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
+            {/* Right: Search + Favourite + Theme Toggle */}
+            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                aria-label="Search tools (Ctrl+K)"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full btn-burgundy-3d flex items-center justify-center cursor-pointer"
+              >
+                <Search className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileOpen}
-              className="xl:hidden w-10 h-10 rounded-xl border border-[#102A43]/12 dark:border-white/15 bg-white dark:bg-[#102A38] text-[#102A43] dark:text-white flex items-center justify-center hover:border-[#0D9488] transition-colors shrink-0 cursor-pointer"
-            >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+              <Link
+                to="/saved"
+                aria-label={`Saved tools (${favCount})`}
+                className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full btn-burgundy-3d flex items-center justify-center"
+              >
+                <Heart className={`w-4 h-4 sm:w-[18px] sm:h-[18px] ${favCount > 0 ? 'fill-[#FCE79A] text-[#FCE79A]' : ''}`} />
+                {favCount > 0 && (
+                  <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#F2C14E] text-[#44081E] text-[10px] font-black flex items-center justify-center shadow">
+                    {favCount > 99 ? '99+' : favCount}
+                  </span>
+                )}
+              </Link>
+
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FFF7E8] dark:bg-[#2E1823] border border-[#E5A900]/50 dark:border-[#F2C14E]/35 text-[#E5A900] dark:text-[#F2C14E] shadow-[0_4px_12px_rgba(229,169,0,0.2)] hover:scale-105 transition-transform flex items-center justify-center cursor-pointer"
+              >
+                {theme === 'dark' ? <Moon className="w-4 h-4 sm:w-[18px] sm:h-[18px]" /> : <Sun className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />}
+              </button>
+            </div>
           </div>
         </div>
 
-        {mobileOpen && (
-          <div className="xl:hidden border-t border-[#102A43]/10 dark:border-white/10 bg-white dark:bg-[#081B25] px-4 py-4 shadow-lg">
-            <nav aria-label="Mobile Navigation" className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-              {NAV_ITEMS.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === '/' || item.to === '/tools'}
-                  className={({ isActive }) =>
-                    `px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
-                      isActive
-                        ? 'bg-[#F0FDFA] dark:bg-[#102A38] text-[#0D9488] dark:text-[#14B8A6]'
-                        : 'text-[#172B3A] dark:text-slate-200 hover:bg-[#F0FDFA]/70 dark:hover:bg-[#102A38]/70'
-                    }`
-                  }
+        {/* Scrollable Quick Category Navigation Strip */}
+        <div className="bg-[#FFF7E8]/80 dark:bg-[#22121A] border-t border-[#EFE5E8] dark:border-white/5">
+          <nav
+            aria-label="Quick language tool categories"
+            className="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar"
+          >
+            {QUICK_CATEGORY_CHIPS.map((chip) => {
+              const isActive =
+                pathname === chip.to ||
+                (chip.to !== '/tools' && chip.to !== '/categories' && pathname.startsWith(chip.to));
+              return (
+                <Link
+                  key={chip.to}
+                  to={chip.to}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] sm:text-[12.5px] font-bold whitespace-nowrap shrink-0 border transition-all ${
+                    isActive
+                      ? 'bg-[#800F35] text-white border-[#800F35] shadow-[0_3px_10px_rgba(128,15,53,0.25)]'
+                      : 'bg-white dark:bg-[#2C1822] text-[#252832] dark:text-[#FFF7E8] border-[#E7DDE0] dark:border-white/10 shadow-[0_2px_6px_rgba(87,13,40,0.06)] hover:border-[#E5A900] hover:text-[#800F35] dark:hover:text-[#F2C14E]'
+                  }`}
                 >
-                  {item.label}
-                </NavLink>
-              ))}
-            </nav>
-          </div>
-        )}
+                  <ToolIcon
+                    name={chip.icon}
+                    className={`w-3.5 h-3.5 shrink-0 ${
+                      isActive ? 'text-[#FCE79A]' : 'text-[#800F35] dark:text-[#F2C14E]'
+                    }`}
+                  />
+                  <span>{chip.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
       </header>
+
+      {/* Slide-out Navigation Drawer */}
+      {drawerOpen && (
+        <div
+          className="fixed inset-0 z-50 flex"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation"
+        >
+          <div
+            className="fixed inset-0 bg-[#1A0810]/60 backdrop-blur-xs"
+            onClick={() => setDrawerOpen(false)}
+          />
+          <aside className="relative w-[300px] max-w-[85vw] h-full bg-[#FFFDF9] dark:bg-[#1E1017] shadow-2xl flex flex-col border-r border-[#E7DDE0] dark:border-white/10 overflow-hidden">
+            <div className="p-4 flex items-center justify-between border-b border-[#E7DDE0] dark:border-white/10 bg-[#FFF7E8] dark:bg-[#2A1520]">
+              <BrandLogo compact />
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                aria-label="Close navigation menu"
+                className="w-9 h-9 rounded-full bg-white dark:bg-[#160D12] border border-[#E7DDE0] dark:border-white/10 text-[#800F35] dark:text-[#F2C14E] flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-4 space-y-6">
+              <div className="space-y-1">
+                <p className="px-2 pb-1 text-[11px] font-extrabold uppercase tracking-wider text-[#69717D] dark:text-[#B5A5AC]">
+                  Main Navigation
+                </p>
+                {[
+                  { to: '/', label: 'Home', icon: Home },
+                  { to: '/tools', label: 'All Language Tools', icon: Wrench },
+                  { to: '/categories', label: 'All 15 Categories', icon: LayoutGrid },
+                  { to: '/countries', label: 'Explore by Country', icon: Globe },
+                  { to: '/saved', label: `Saved Tools (${favCount})`, icon: Bookmark },
+                ].map(({ to, label, icon: Icon }) => (
+                  <Link
+                    key={to}
+                    to={to}
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-bold transition-colors ${
+                      pathname === to
+                        ? 'bg-[#800F35] text-white'
+                        : 'text-[#252832] dark:text-[#FFF7E8] hover:bg-[#FFF7E8] dark:hover:bg-white/5'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4" />
+                    <span>{label}</span>
+                  </Link>
+                ))}
+              </div>
+
+              <div className="space-y-1">
+                <p className="px-2 pb-1 text-[11px] font-extrabold uppercase tracking-wider text-[#69717D] dark:text-[#B5A5AC]">
+                  Tool Categories
+                </p>
+                {TOOL_CATEGORIES.map((cat) => (
+                  <Link
+                    key={cat.id}
+                    to={`/category/${cat.slug}`}
+                    className="flex items-center gap-3 px-3 py-2 rounded-xl text-[13px] font-semibold text-[#252832] dark:text-[#EAE1E4] hover:bg-[#FFF7E8] dark:hover:bg-white/5"
+                  >
+                    <span className="w-7 h-7 rounded-full orb-burgundy flex items-center justify-center shrink-0">
+                      <ToolIcon name={cat.iconName} className="w-3.5 h-3.5 text-white" />
+                    </span>
+                    <span className="truncate">{cat.name}</span>
+                  </Link>
+                ))}
+              </div>
+
+              <div className="space-y-1 pt-2 border-t border-[#E7DDE0] dark:border-white/10">
+                {[
+                  { to: '/about', label: 'About RajLanguageBox' },
+                  { to: '/contact', label: 'Contact' },
+                  { to: '/privacy-policy', label: 'Privacy Policy' },
+                  { to: '/terms', label: 'Terms of Use' },
+                  { to: '/disclaimer', label: 'Disclaimer' },
+                ].map((link) => (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    className="block px-3 py-1.5 text-xs font-semibold text-[#69717D] dark:text-[#B5A5AC] hover:text-[#800F35] dark:hover:text-[#F2C14E]"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </aside>
+        </div>
+      )}
 
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
     </>

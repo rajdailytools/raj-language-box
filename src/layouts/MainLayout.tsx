@@ -2,6 +2,7 @@ import { ReactNode, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
+import { BottomNav } from '../components/BottomNav';
 import { MonetagAds } from '../components/ads/MonetagAds';
 import { HilltopAds } from '../components/ads/HilltopAds';
 
@@ -17,12 +18,13 @@ export function MainLayout({ children }: MainLayoutProps) {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F0FDFA] dark:bg-[#081B25] text-[#172B3A] dark:text-slate-100">
+    <div className="min-h-screen flex flex-col bg-[#FFFDF9] dark:bg-[#160D12] text-[#252832] dark:text-[#F8F3F5] overflow-x-clip">
       <MonetagAds />
       <HilltopAds />
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />
+      <BottomNav />
     </div>
   );
 }

@@ -1,10 +1,24 @@
+import { NEW_TOOLS_CATALOG } from './extraToolDefs';
+
 export type ToolCategoryId =
   | 'translation'
-  | 'english-learning'
   | 'grammar'
   | 'vocabulary'
+  | 'writing'
+  | 'pronunciation'
+  | 'language-learning'
   | 'text-utilities'
-  | 'language-analysis';
+  | 'dictionary'
+  | 'speaking'
+  | 'reading'
+  | 'games'
+  | 'sentence-paragraph'
+  | 'comparison'
+  | 'english-learning'
+  | 'multilingual';
+
+export type OrbTone = 'burgundy' | 'mustard' | 'grey';
+export type ToolType = 'browser-local' | 'server-assisted' | 'browser-speech';
 
 export interface ToolCategory {
   id: ToolCategoryId;
@@ -12,6 +26,8 @@ export interface ToolCategory {
   shortName: string;
   description: string;
   slug: string;
+  iconName: string;
+  tone: OrbTone;
 }
 
 export interface ToolFaq {
@@ -29,8 +45,13 @@ export interface ToolDefinition {
   seoDescription: string;
   category: ToolCategoryId;
   secondaryCategory?: ToolCategoryId;
+  categories: ToolCategoryId[];
   iconName: string;
   popular?: boolean;
+  featured?: boolean;
+  toolType: ToolType;
+  languages: string[];
+  countries: string[];
   apiModeNote: string;
   keywords: string[];
   howToUse: string[];
@@ -51,48 +72,176 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
   {
     id: 'translation',
     name: 'Translation Tools',
-    shortName: 'Translation',
-    description: 'Translate sentences and paragraphs across English, Hindi, and global languages.',
-    slug: 'translation',
+    shortName: 'Translate Tools',
+    description: 'Translate words, sentences, and paragraphs across English, Hindi, and global languages.',
+    slug: 'translation-tools',
+    iconName: 'Languages',
+    tone: 'burgundy',
+  },
+  {
+    id: 'grammar',
+    name: 'Grammar Tools',
+    shortName: 'Grammar Tools',
+    description: 'Check grammar, spelling, punctuation, verb forms, plurals, and practice core English rules.',
+    slug: 'grammar-tools',
+    iconName: 'BookOpen',
+    tone: 'mustard',
+  },
+  {
+    id: 'vocabulary',
+    name: 'Vocabulary Tools',
+    shortName: 'Vocabulary Tools',
+    description: 'Build personal word banks, learn daily words, explore synonyms/antonyms, and take quizzes.',
+    slug: 'vocabulary-tools',
+    iconName: 'BookMarked',
+    tone: 'grey',
+  },
+  {
+    id: 'writing',
+    name: 'Writing Tools',
+    shortName: 'Writing Tools',
+    description: 'Rewrite sentences, paraphrase text, build essays and emails, and draft clear paragraphs.',
+    slug: 'writing-tools',
+    iconName: 'PenLine',
+    tone: 'burgundy',
+  },
+  {
+    id: 'pronunciation',
+    name: 'Pronunciation Tools',
+    shortName: 'Pronunciation',
+    description: 'Listen at slow or normal speed, read passages aloud, and convert speech to text.',
+    slug: 'pronunciation-tools',
+    iconName: 'Mic',
+    tone: 'mustard',
+  },
+  {
+    id: 'language-learning',
+    name: 'Language Learning Tools',
+    shortName: 'Learning Tools',
+    description: 'Plan weekly study schedules, track streaks, practice comprehension, and test progress.',
+    slug: 'language-learning-tools',
+    iconName: 'GraduationCap',
+    tone: 'grey',
+  },
+  {
+    id: 'text-utilities',
+    name: 'Text & Document Tools',
+    shortName: 'Text Tools',
+    description: 'Count words, characters, sentences, reading time, and convert text casing instantly.',
+    slug: 'text-document-tools',
+    iconName: 'FileText',
+    tone: 'burgundy',
+  },
+  {
+    id: 'dictionary',
+    name: 'Dictionary & Word Tools',
+    shortName: 'Dictionary Tools',
+    description: 'Look up real definitions, sort word lists A–Z, count frequencies, and find pattern words.',
+    slug: 'dictionary-word-tools',
+    iconName: 'SearchCode',
+    tone: 'mustard',
+  },
+  {
+    id: 'speaking',
+    name: 'Speaking & Conversation Tools',
+    shortName: 'Speaking Tools',
+    description: 'Practice realistic dialogues, daily cue-card topics, and real-world conversation prompts.',
+    slug: 'speaking-conversation-tools',
+    iconName: 'MessageCircle',
+    tone: 'grey',
+  },
+  {
+    id: 'reading',
+    name: 'Reading & Comprehension Tools',
+    shortName: 'Reading Tools',
+    description: 'Check English reading difficulty, estimate read duration, and practice comprehension.',
+    slug: 'reading-comprehension-tools',
+    iconName: 'Gauge',
+    tone: 'burgundy',
+  },
+  {
+    id: 'games',
+    name: 'Language Games & Practice',
+    shortName: 'Games & Quiz',
+    description: 'Interactive vocabulary quizzes, grammar drills, word finders, and random prompt games.',
+    slug: 'language-games-practice',
+    iconName: 'Dices',
+    tone: 'mustard',
+  },
+  {
+    id: 'sentence-paragraph',
+    name: 'Sentence & Paragraph Tools',
+    shortName: 'Sentence Tools',
+    description: 'Generate, rewrite, correct, count, and translate sentences and structured paragraphs.',
+    slug: 'sentence-paragraph-tools',
+    iconName: 'AlignLeft',
+    tone: 'grey',
+  },
+  {
+    id: 'comparison',
+    name: 'Language Comparison Tools',
+    shortName: 'Compare Tools',
+    description: 'Compare writing scripts, length expansion ratios, and vocabulary overlap side-by-side.',
+    slug: 'language-comparison-tools',
+    iconName: 'ArrowLeftRight',
+    tone: 'burgundy',
   },
   {
     id: 'english-learning',
     name: 'English Learning Tools',
     shortName: 'English Tools',
-    description: 'Practice English speaking goals, check grammar, look up meanings, and test skills.',
-    slug: 'english-learning',
+    description: 'Focused English study suite covering grammar, speaking plans, verbs, plurals, and idioms.',
+    slug: 'english-learning-tools',
+    iconName: 'CalendarCheck2',
+    tone: 'mustard',
   },
   {
-    id: 'grammar',
-    name: 'Grammar Tools',
-    shortName: 'Grammar',
-    description: 'Check grammar, rewrite sentences, paraphrase paragraphs, and verify plural or verb forms.',
-    slug: 'grammar',
-  },
-  {
-    id: 'vocabulary',
-    name: 'Vocabulary Tools',
-    shortName: 'Vocabulary',
-    description: 'Build personal word lists, explore synonyms and antonyms, and take vocabulary quizzes.',
-    slug: 'vocabulary',
-  },
-  {
-    id: 'text-utilities',
-    name: 'Text Utilities',
-    shortName: 'Text Tools',
-    description: 'Count sentences, words, and paragraphs, or convert text casing in one click.',
-    slug: 'text-utilities',
-  },
-  {
-    id: 'language-analysis',
-    name: 'Language Analysis Tools',
-    shortName: 'Analysis',
-    description: 'Detect writing scripts and languages, and evaluate English reading difficulty.',
-    slug: 'language-analysis',
+    id: 'multilingual',
+    name: 'Multilingual Utilities',
+    shortName: 'Multilingual',
+    description: 'Script detection, Unicode cleanup, translation workflows, and cross-language utilities.',
+    slug: 'multilingual-utilities',
+    iconName: 'Globe',
+    tone: 'grey',
   },
 ];
 
-export const TOOLS_CATALOG: ToolDefinition[] = [
+// Legacy category slug aliases so existing URLs keep working seamlessly.
+const CATEGORY_SLUG_ALIASES: Record<string, ToolCategoryId> = {
+  translation: 'translation',
+  'translation-tools': 'translation',
+  'english-learning': 'english-learning',
+  'english-learning-tools': 'english-learning',
+  grammar: 'grammar',
+  'grammar-tools': 'grammar',
+  vocabulary: 'vocabulary',
+  'vocabulary-tools': 'vocabulary',
+  writing: 'writing',
+  'writing-tools': 'writing',
+  pronunciation: 'pronunciation',
+  'pronunciation-tools': 'pronunciation',
+  'language-learning': 'language-learning',
+  'language-learning-tools': 'language-learning',
+  'text-utilities': 'text-utilities',
+  'text-document-tools': 'text-utilities',
+  'language-analysis': 'comparison',
+  dictionary: 'dictionary',
+  'dictionary-word-tools': 'dictionary',
+  speaking: 'speaking',
+  'speaking-conversation-tools': 'speaking',
+  reading: 'reading',
+  'reading-comprehension-tools': 'reading',
+  games: 'games',
+  'language-games-practice': 'games',
+  'sentence-paragraph': 'sentence-paragraph',
+  'sentence-paragraph-tools': 'sentence-paragraph',
+  comparison: 'comparison',
+  'language-comparison-tools': 'comparison',
+  multilingual: 'multilingual',
+  'multilingual-utilities': 'multilingual',
+};
+
+const CORE_TOOLS_CATALOG: ToolDefinition[] = [
   {
     id: 'text-translator',
     slug: 'text-translator',
@@ -102,8 +251,13 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     seoTitle: 'Text Translator – Free Online Multilingual Translator | RajLanguageBox',
     seoDescription: 'Translate paragraphs and phrases between English, Hindi, Spanish, French, German, and more with RajLanguageBox Text Translator.',
     category: 'translation',
+    categories: ['translation', 'multilingual'],
     iconName: 'Languages',
     popular: true,
+    featured: true,
+    toolType: 'server-assisted',
+    languages: ['English', 'Hindi', 'Spanish', 'French', 'German', 'Bengali', 'Tamil', 'Arabic', 'Japanese', 'Chinese'],
+    countries: ['india', 'usa', 'uk', 'canada', 'australia', 'germany', 'france', 'uae', 'singapore', 'japan'],
     apiModeNote: 'Uses a secure server-side translation provider when configured. Displays an honest notice if no backend provider is active.',
     keywords: ['translate', 'translator', 'multilingual', 'languages', 'hindi', 'english', 'spanish', 'french'],
     howToUse: [
@@ -153,8 +307,13 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     seoTitle: 'English to Hindi Translator – Free Online EN to HI Tool | RajLanguageBox',
     seoDescription: 'Convert English text into clear, natural Hindi Devanagari script online with character counting and easy copy controls.',
     category: 'translation',
+    categories: ['translation', 'multilingual'],
     iconName: 'ArrowLeftRight',
     popular: true,
+    featured: true,
+    toolType: 'server-assisted',
+    languages: ['English', 'Hindi'],
+    countries: ['india', 'uae', 'usa', 'uk', 'australia'],
     apiModeNote: 'Requires a configured server-side translation provider for live English-to-Hindi output.',
     keywords: ['english to hindi', 'en to hi', 'hindi translation', 'devanagari', 'translate hindi'],
     howToUse: [
@@ -200,8 +359,12 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     seoTitle: 'Hindi to English Translator – Free Online HI to EN Tool | RajLanguageBox',
     seoDescription: 'Translate Hindi text into accurate, natural English online with RajLanguageBox Hindi to English Translator.',
     category: 'translation',
+    categories: ['translation', 'multilingual'],
     iconName: 'Globe',
     popular: true,
+    toolType: 'server-assisted',
+    languages: ['Hindi', 'English'],
+    countries: ['india', 'uae', 'usa', 'uk'],
     apiModeNote: 'Requires a configured server-side translation provider for live Hindi-to-English output.',
     keywords: ['hindi to english', 'hi to en', 'devanagari to english', 'hindi translator'],
     howToUse: [
@@ -244,9 +407,13 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     shortDescription: 'Identify the language, ISO code, and writing script of any pasted text snippet.',
     seoTitle: 'Language Detector – Identify Text Language & Script | RajLanguageBox',
     seoDescription: 'Detect the language, ISO 639-1 code, and writing script of pasted text with RajLanguageBox Language Detector.',
-    category: 'language-analysis',
-    secondaryCategory: 'translation',
+    category: 'comparison',
+    secondaryCategory: 'multilingual',
+    categories: ['comparison', 'multilingual', 'translation'],
     iconName: 'ScanSearch',
+    toolType: 'server-assisted',
+    languages: ['English', 'Hindi', 'Spanish', 'French', 'German', 'Arabic', 'Japanese', 'Chinese', 'Russian'],
+    countries: ['india', 'germany', 'france', 'canada', 'uae', 'singapore', 'japan'],
     apiModeNote: 'Uses the server detection provider when configured, with an honest local Unicode script and vocabulary fallback when offline.',
     keywords: ['language detector', 'identify language', 'detect script', 'iso code', 'what language is this'],
     howToUse: [
@@ -289,10 +456,15 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     shortDescription: 'Spot grammar, spelling, and punctuation mistakes with highlighted corrections and clear explanations.',
     seoTitle: 'English Grammar Checker – Spelling & Punctuation Review | RajLanguageBox',
     seoDescription: 'Check English text for grammar, spelling, and punctuation mistakes with inline highlights and suggested corrections on RajLanguageBox.',
-    category: 'english-learning',
-    secondaryCategory: 'grammar',
+    category: 'grammar',
+    secondaryCategory: 'english-learning',
+    categories: ['grammar', 'english-learning', 'writing'],
     iconName: 'CheckCircle2',
     popular: true,
+    featured: true,
+    toolType: 'server-assisted',
+    languages: ['English'],
+    countries: ['india', 'usa', 'uk', 'canada', 'australia', 'germany', 'uae'],
     apiModeNote: 'Uses the configured server grammar engine when available, or transparently operates as a Basic Rule-Based Grammar Checker locally.',
     keywords: ['grammar checker', 'english grammar', 'spell check', 'punctuation checker', 'proofread'],
     howToUse: [
@@ -305,7 +477,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
       inputLabel: 'Original Draft',
       inputSample: 'i beleive he dont have a apple for lunch today',
       outputLabel: 'Corrected Output',
-      outputSample: 'I believe he doesn\'t have an apple for lunch today.',
+      outputSample: "I believe he doesn't have an apple for lunch today.",
       explanation: 'Fixes pronoun capitalization, spelling ("believe"), subject-verb agreement ("doesn\'t"), article choice ("an apple"), and terminal punctuation.',
     },
     features: [
@@ -336,9 +508,14 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     seoTitle: 'Vocabulary Builder – Personal Word List & Flashcards | RajLanguageBox',
     seoDescription: 'Save new English words, add meanings and example sentences, categorize terms, and practice with built-in flashcards saved locally.',
     category: 'vocabulary',
-    secondaryCategory: 'english-learning',
+    secondaryCategory: 'language-learning',
+    categories: ['vocabulary', 'language-learning', 'english-learning'],
     iconName: 'BookMarked',
     popular: true,
+    featured: true,
+    toolType: 'browser-local',
+    languages: ['English', 'Hindi', 'Spanish', 'French', 'German', 'Japanese'],
+    countries: ['india', 'usa', 'uk', 'canada', 'australia', 'singapore', 'japan'],
     apiModeNote: '100% local tool. All saved vocabulary words and mastery progress are stored privately in your browser localStorage.',
     keywords: ['vocabulary builder', 'word list', 'flashcards', 'learn words', 'english vocabulary'],
     howToUse: [
@@ -383,8 +560,13 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     seoTitle: 'English Vocabulary Quiz – Free Word Meaning & Synonym Test | RajLanguageBox',
     seoDescription: 'Challenge yourself with interactive English vocabulary quizzes covering meanings, synonyms, and antonyms at Beginner, Intermediate, and Advanced levels.',
     category: 'vocabulary',
-    secondaryCategory: 'english-learning',
+    secondaryCategory: 'games',
+    categories: ['vocabulary', 'language-learning', 'games', 'english-learning'],
     iconName: 'GraduationCap',
+    featured: true,
+    toolType: 'browser-local',
+    languages: ['English'],
+    countries: ['india', 'usa', 'uk', 'australia', 'canada', 'japan'],
     apiModeNote: '100% offline-capable tool powered by RajLanguageBox’s built-in curated vocabulary question bank.',
     keywords: ['vocabulary quiz', 'english test', 'word quiz', 'synonyms quiz', 'antonyms quiz'],
     howToUse: [
@@ -427,10 +609,15 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     shortDescription: 'Look up clear English definitions, parts of speech, pronunciation, examples, synonyms, and antonyms.',
     seoTitle: 'Word Meaning Finder – Free English Dictionary Lookup | RajLanguageBox',
     seoDescription: 'Search any English word to find its definition, part of speech, phonetic pronunciation, example sentences, synonyms, and antonyms.',
-    category: 'english-learning',
+    category: 'dictionary',
     secondaryCategory: 'vocabulary',
+    categories: ['dictionary', 'vocabulary', 'english-learning', 'comparison'],
     iconName: 'BookOpen',
     popular: true,
+    featured: true,
+    toolType: 'browser-local',
+    languages: ['English'],
+    countries: ['india', 'usa', 'uk', 'canada', 'australia', 'singapore'],
     apiModeNote: 'Queries the public Free Dictionary API & Datamuse with a curated built-in English dictionary dataset fallback. Never invents fake definitions.',
     keywords: ['word meaning', 'dictionary', 'definition', 'pronunciation', 'english dictionary'],
     howToUse: [
@@ -474,8 +661,13 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     shortDescription: 'Rewrite individual sentences into formal, concise, simple, clear, or academic phrasing.',
     seoTitle: 'Sentence Rewriter – Improve Clarity & Tone Online | RajLanguageBox',
     seoDescription: 'Rewrite English sentences in formal, casual, concise, clear, or academic styles with RajLanguageBox Sentence Rewriter.',
-    category: 'grammar',
+    category: 'writing',
+    secondaryCategory: 'sentence-paragraph',
+    categories: ['writing', 'sentence-paragraph', 'grammar'],
     iconName: 'PenLine',
+    toolType: 'server-assisted',
+    languages: ['English'],
+    countries: ['usa', 'uk', 'india', 'canada', 'singapore'],
     apiModeNote: 'Uses the server rewriting provider when configured, and transparently falls back to a Basic Rule-Based Rewriting Mode locally.',
     keywords: ['sentence rewriter', 'rewrite sentence', 'improve sentence', 'formal writing', 'clarity'],
     howToUse: [
@@ -518,8 +710,13 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     shortDescription: 'Rephrase paragraphs for fluency, formality, or conciseness while keeping your original meaning intact.',
     seoTitle: 'Text Paraphraser – Free Online Paragraph Rephraser | RajLanguageBox',
     seoDescription: 'Paraphrase English paragraphs into Standard, Fluency, Formal, Simple, or Concise styles with honest local fallback and copy controls.',
-    category: 'grammar',
+    category: 'writing',
+    secondaryCategory: 'sentence-paragraph',
+    categories: ['writing', 'sentence-paragraph'],
     iconName: 'RefreshCw',
+    toolType: 'server-assisted',
+    languages: ['English'],
+    countries: ['usa', 'uk', 'india', 'canada', 'france'],
     apiModeNote: 'Uses the configured server writing provider when available, with an honest local rule-based fallback when offline.',
     keywords: ['text paraphraser', 'paraphrase', 'rephrase paragraph', 'rewrite text', 'fluency'],
     howToUse: [
@@ -563,7 +760,12 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     seoTitle: 'Synonym Finder – Free Online English Thesaurus | RajLanguageBox',
     seoDescription: 'Search any English word to find accurate synonyms from genuine dictionary and thesaurus datasets on RajLanguageBox.',
     category: 'vocabulary',
+    secondaryCategory: 'dictionary',
+    categories: ['vocabulary', 'dictionary', 'writing'],
     iconName: 'CopyPlus',
+    toolType: 'browser-local',
+    languages: ['English'],
+    countries: ['uk', 'usa', 'india', 'canada', 'france'],
     apiModeNote: 'Uses Datamuse & Free Dictionary API alongside our built-in curated English thesaurus dataset.',
     keywords: ['synonym finder', 'synonyms', 'thesaurus', 'similar words', 'word alternatives'],
     howToUse: [
@@ -607,7 +809,12 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     seoTitle: 'Antonym Finder – Find Opposite Words & Meanings | RajLanguageBox',
     seoDescription: 'Search English words to discover accurate antonyms and word definitions using genuine dictionary datasets on RajLanguageBox.',
     category: 'vocabulary',
+    secondaryCategory: 'dictionary',
+    categories: ['vocabulary', 'dictionary'],
     iconName: 'Contrast',
+    toolType: 'browser-local',
+    languages: ['English'],
+    countries: ['uk', 'usa', 'india', 'canada', 'australia'],
     apiModeNote: 'Uses Datamuse & Free Dictionary API with a curated built-in antonym and definition dataset.',
     keywords: ['antonym finder', 'antonyms', 'opposite words', 'contrast words', 'english opposites'],
     howToUse: [
@@ -651,7 +858,11 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     seoTitle: 'Plural Converter – Singular to Plural Rules & Irregulars | RajLanguageBox',
     seoDescription: 'Convert singular English words into plural forms with support for irregular nouns, Latin/Greek endings, and clear grammar rule explanations.',
     category: 'grammar',
+    categories: ['grammar', 'english-learning'],
     iconName: 'ListPlus',
+    toolType: 'browser-local',
+    languages: ['English'],
+    countries: ['india', 'japan', 'uk', 'usa'],
     apiModeNote: '100% local deterministic English morphology engine. Works instantly offline.',
     keywords: ['plural converter', 'singular to plural', 'irregular plurals', 'english grammar rules', 'pluralizer'],
     howToUse: [
@@ -696,8 +907,12 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     seoDescription: 'Search English verbs to view Base (V1), Past Simple (V2), Past Participle (V3), Present Participle (-ing), 3rd-person singular, and example sentences.',
     category: 'grammar',
     secondaryCategory: 'english-learning',
+    categories: ['grammar', 'english-learning', 'dictionary'],
     iconName: 'TableProperties',
     popular: true,
+    toolType: 'browser-local',
+    languages: ['English'],
+    countries: ['india', 'japan', 'france', 'germany', 'uk', 'usa'],
     apiModeNote: 'Powered by a built-in dataset of 125+ irregular and common English verbs with honest regular-verb conjugation notes.',
     keywords: ['verb forms', 'v1 v2 v3', 'irregular verbs', 'past participle', 'english verbs', 'conjugation'],
     howToUse: [
@@ -741,7 +956,11 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     seoTitle: 'Sentence Counter – Count Sentences, Words & Paragraphs | RajLanguageBox',
     seoDescription: 'Instantly count sentences, words, characters with and without spaces, paragraphs, and estimated reading time in your browser.',
     category: 'text-utilities',
+    categories: ['text-utilities', 'sentence-paragraph', 'reading'],
     iconName: 'Hash',
+    toolType: 'browser-local',
+    languages: ['English', 'Hindi', 'Spanish', 'French', 'German'],
+    countries: ['usa', 'uk', 'india', 'canada', 'singapore'],
     apiModeNote: '100% browser-local instant text counter. Works offline with zero delay.',
     keywords: ['sentence counter', 'word counter', 'character counter', 'paragraph counter', 'text stats'],
     howToUse: [
@@ -785,7 +1004,11 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     seoTitle: 'Text Case Converter – Uppercase, Title Case & Sentence Case | RajLanguageBox',
     seoDescription: 'Transform any text into Uppercase, Lowercase, Title Case, Sentence Case, Capitalized Case, or Alternating Case online for free.',
     category: 'text-utilities',
+    categories: ['text-utilities', 'writing'],
     iconName: 'CaseSensitive',
+    toolType: 'browser-local',
+    languages: ['English', 'Spanish', 'French', 'German'],
+    countries: ['usa', 'uk', 'india', 'uae', 'canada'],
     apiModeNote: '100% browser-local text utility. Instant formatting with zero server calls.',
     keywords: ['text case converter', 'uppercase', 'lowercase', 'title case', 'sentence case', 'capitalize'],
     howToUse: [
@@ -828,9 +1051,13 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     shortDescription: 'Estimate English reading difficulty with Flesch Reading Ease, Grade Level, and sentence statistics.',
     seoTitle: 'Reading Level Checker – Flesch Reading Ease & Grade Level | RajLanguageBox',
     seoDescription: 'Measure English readability using Flesch Reading Ease, Flesch-Kincaid Grade Level, and syllable statistics with clear explanations of limitations.',
-    category: 'language-analysis',
+    category: 'reading',
     secondaryCategory: 'text-utilities',
+    categories: ['reading', 'text-utilities', 'comparison'],
     iconName: 'Gauge',
+    toolType: 'browser-local',
+    languages: ['English'],
+    countries: ['usa', 'uk', 'australia', 'canada', 'singapore'],
     apiModeNote: '100% browser-local English readability calculator using documented Flesch formulas.',
     keywords: ['reading level', 'readability checker', 'flesch reading ease', 'grade level', 'flesch kincaid'],
     howToUse: [
@@ -873,9 +1100,13 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     shortDescription: 'Set daily speaking goals, plan topics, time your sessions, and track weekly streaks in localStorage.',
     seoTitle: 'English Speaking Practice Planner – Daily Goals & Streak Tracker | RajLanguageBox',
     seoDescription: 'Plan daily English speaking sessions, manage practice topics, track durations, and monitor weekly streaks locally in your browser.',
-    category: 'english-learning',
+    category: 'speaking',
+    categories: ['speaking', 'pronunciation', 'language-learning', 'english-learning'],
     iconName: 'CalendarCheck2',
     popular: true,
+    toolType: 'browser-local',
+    languages: ['English'],
+    countries: ['india', 'australia', 'canada', 'uk', 'usa', 'japan'],
     apiModeNote: '100% browser-local study planner saved in localStorage. Does not record audio or claim automated pronunciation scoring.',
     keywords: ['english speaking', 'speaking practice', 'daily speaking goals', 'streak tracker', 'fluency planner'],
     howToUse: [
@@ -913,13 +1144,26 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
   },
 ];
 
+export const TOOLS_CATALOG: ToolDefinition[] = [...CORE_TOOLS_CATALOG, ...NEW_TOOLS_CATALOG];
+
+export function resolveCategoryBySlug(slug?: string): ToolCategory | undefined {
+  if (!slug) return undefined;
+  const cleaned = slug.toLowerCase();
+  const mappedId = CATEGORY_SLUG_ALIASES[cleaned];
+  if (mappedId) return TOOL_CATEGORIES.find((c) => c.id === mappedId);
+  return TOOL_CATEGORIES.find((c) => c.slug === cleaned || c.id === cleaned);
+}
+
 export function getToolBySlug(slug: string): ToolDefinition | undefined {
   return TOOLS_CATALOG.find((t) => t.slug === slug);
 }
 
 export function getToolsByCategory(categoryId: ToolCategoryId): ToolDefinition[] {
   return TOOLS_CATALOG.filter(
-    (t) => t.category === categoryId || t.secondaryCategory === categoryId
+    (t) =>
+      t.category === categoryId ||
+      t.secondaryCategory === categoryId ||
+      t.categories.includes(categoryId)
   );
 }
 
@@ -931,4 +1175,14 @@ export function getRelatedTools(tool: ToolDefinition): ToolDefinition[] {
 
 export function getCategoryName(categoryId: ToolCategoryId): string {
   return TOOL_CATEGORIES.find((c) => c.id === categoryId)?.name ?? 'Language Tools';
+}
+
+export function getCategoryById(categoryId: ToolCategoryId): ToolCategory | undefined {
+  return TOOL_CATEGORIES.find((c) => c.id === categoryId);
+}
+
+export function getAllSupportedLanguages(): string[] {
+  const langs = new Set<string>();
+  TOOLS_CATALOG.forEach((t) => t.languages.forEach((l) => langs.add(l)));
+  return Array.from(langs).sort((a, b) => a.localeCompare(b));
 }

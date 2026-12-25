@@ -5,16 +5,18 @@ interface CopyButtonProps {
   text: string;
   label?: string;
   copiedLabel?: string;
-  disabled?: boolean;
+  className?: string;
   size?: 'sm' | 'md';
+  disabled?: boolean;
 }
 
 export function CopyButton({
   text,
   label = 'Copy',
-  copiedLabel = 'Copied',
+  copiedLabel = 'Copied!',
+  className = '',
+  size = 'sm',
   disabled = false,
-  size = 'md',
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
@@ -22,8 +24,6 @@ export function CopyButton({
     if (!text || disabled) return;
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
     } catch {
       const textarea = document.createElement('textarea');
       textarea.value = text;
@@ -33,26 +33,28 @@ export function CopyButton({
       textarea.select();
       document.execCommand('copy');
       document.body.removeChild(textarea);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
     }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
   };
 
   const sizeClass =
-    size === 'sm' ? 'h-8 px-3 text-xs rounded-lg' : 'h-10 px-4 text-sm rounded-xl';
+    size === 'md'
+      ? 'px-3.5 py-2 text-xs rounded-xl gap-1.5'
+      : 'px-3 py-1.5 text-xs rounded-xl gap-1.5';
 
   return (
     <button
       type="button"
       onClick={handleCopy}
       disabled={disabled || !text}
-      className={`inline-flex items-center gap-2 font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${sizeClass} ${
+      className={`inline-flex items-center justify-center font-bold border transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${sizeClass} ${
         copied
-          ? 'bg-[#0D9488] text-white border-[#0D9488]'
-          : 'bg-white dark:bg-[#081B25] text-[#102A43] dark:text-slate-100 border-[#102A43]/15 dark:border-white/15 hover:border-[#0D9488] hover:text-[#0D9488] dark:hover:text-[#14B8A6]'
-      }`}
+          ? 'bg-[#800F35] text-white border-[#800F35]'
+          : 'bg-white dark:bg-[#2E1823] text-[#252832] dark:text-[#FFF7E8] border-[#E7DDE0] dark:border-white/15 hover:border-[#800F35] hover:text-[#800F35] dark:hover:text-[#F2C14E]'
+      } ${className}`}
     >
-      {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+      {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
       <span>{copied ? copiedLabel : label}</span>
     </button>
   );

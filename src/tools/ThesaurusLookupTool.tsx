@@ -72,7 +72,7 @@ export function ThesaurusLookupTool({ mode }: ThesaurusLookupToolProps) {
         className="flex flex-col sm:flex-row gap-3"
       >
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[#0D9488] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#800F35] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={query}
@@ -83,13 +83,13 @@ export function ThesaurusLookupTool({ mode }: ThesaurusLookupToolProps) {
                 : 'Enter a word to find antonyms (e.g., abundant, brave, expand)...'
             }
             aria-label={`Search ${mode}s`}
-            className="w-full h-12 pl-11 pr-4 rounded-xl bg-[#F0FDFA]/70 dark:bg-[#081B25] border border-[#102A43]/15 dark:border-white/15 text-sm sm:text-base text-[#172B3A] dark:text-white focus:outline-none focus:border-[#0D9488]"
+            className="w-full h-12 pl-11 pr-4 rounded-xl bg-[#FFF7E8]/70 dark:bg-[#160D12] border border-[#252832]/15 dark:border-white/15 text-sm sm:text-base text-[#252832] dark:text-white focus:outline-none focus:border-[#800F35]"
           />
         </div>
         <button
           type="submit"
           disabled={loading || !query.trim()}
-          className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] disabled:opacity-50 text-white text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-[#800F35] hover:bg-[#570D28] disabled:opacity-50 text-white text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
         >
           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
           <span>{mode === 'synonym' ? 'Find Synonyms' : 'Find Antonyms'}</span>
@@ -97,13 +97,13 @@ export function ThesaurusLookupTool({ mode }: ThesaurusLookupToolProps) {
       </form>
 
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="text-[#64748B] dark:text-slate-400 font-medium">Try examples:</span>
+        <span className="text-[#69717D] dark:text-slate-400 font-medium">Try examples:</span>
         {SUGGESTIONS[mode].map((w) => (
           <button
             key={w}
             type="button"
             onClick={() => handleSearch(w)}
-            className="px-3 py-1.5 rounded-lg bg-[#F0FDFA] dark:bg-[#081B25] border border-[#0D9488]/20 text-[#0D9488] dark:text-[#14B8A6] hover:bg-[#0D9488] hover:text-white font-medium transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#FFF7E8] dark:bg-[#160D12] border border-[#800F35]/20 text-[#800F35] dark:text-[#E5A900] hover:bg-[#800F35] hover:text-white font-medium transition-colors cursor-pointer"
           >
             {w}
           </button>
@@ -117,10 +117,10 @@ export function ThesaurusLookupTool({ mode }: ThesaurusLookupToolProps) {
         >
           <AlertCircle className="w-5 h-5 text-[#EA5E54] shrink-0 mt-0.5" />
           <div>
-            <p className="font-bold text-[#102A43] dark:text-white">
+            <p className="font-bold text-[#252832] dark:text-white">
               No {mode}s found for "{searchedWord}"
             </p>
-            <p className="text-xs sm:text-sm text-[#64748B] dark:text-slate-300 mt-1">
+            <p className="text-xs sm:text-sm text-[#69717D] dark:text-slate-300 mt-1">
               {mode === 'antonym'
                 ? 'Many concrete nouns do not have logical opposites. Try an adjective, verb, or abstract noun, or verify spelling.'
                 : 'Check the spelling or try the base form of the word.'}
@@ -132,18 +132,18 @@ export function ThesaurusLookupTool({ mode }: ThesaurusLookupToolProps) {
       {result && wordList.length > 0 && (
         <div
           aria-live="polite"
-          className="rounded-2xl bg-[#F0FDFA] dark:bg-[#081B25] border border-[#0D9488]/25 p-5 sm:p-6 space-y-5"
+          className="rounded-2xl bg-[#FFF7E8] dark:bg-[#160D12] border border-[#800F35]/25 p-5 sm:p-6 space-y-5"
         >
-          <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[#102A43]/10 dark:border-white/10">
+          <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[#252832]/10 dark:border-white/10">
             <div>
-              <p className="text-xs font-semibold text-[#0D9488] dark:text-[#14B8A6] capitalize">
+              <p className="text-xs font-semibold text-[#800F35] dark:text-[#E5A900] capitalize">
                 {wordList.length} {mode}s found for
               </p>
-              <h3 className="text-2xl font-extrabold text-[#102A43] dark:text-white capitalize mt-0.5">
+              <h3 className="text-2xl font-extrabold text-[#252832] dark:text-white capitalize mt-0.5">
                 {result.entry.word}
               </h3>
               {primaryMeaning && (
-                <p className="text-sm text-[#64748B] dark:text-slate-300 mt-1.5 max-w-2xl">
+                <p className="text-sm text-[#69717D] dark:text-slate-300 mt-1.5 max-w-2xl">
                   <strong>Meaning:</strong> {primaryMeaning}
                 </p>
               )}
@@ -159,7 +159,7 @@ export function ThesaurusLookupTool({ mode }: ThesaurusLookupToolProps) {
             <div className="space-y-4">
               {groupedByPos.map((group) => (
                 <div key={group.partOfSpeech} className="space-y-2">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#69717D] dark:text-slate-400">
                     As {group.partOfSpeech}
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -169,11 +169,11 @@ export function ThesaurusLookupTool({ mode }: ThesaurusLookupToolProps) {
                         type="button"
                         onClick={() => copySingle(w)}
                         title="Click to copy word"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#102A38] border border-[#102A43]/12 dark:border-white/12 text-sm font-semibold text-[#102A43] dark:text-white hover:border-[#0D9488] hover:text-[#0D9488] dark:hover:text-[#14B8A6] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#24131C] border border-[#252832]/12 dark:border-white/12 text-sm font-semibold text-[#252832] dark:text-white hover:border-[#800F35] hover:text-[#800F35] dark:hover:text-[#E5A900] transition-colors cursor-pointer"
                       >
                         <span>{w}</span>
                         {copiedWord === w ? (
-                          <Check className="w-3.5 h-3.5 text-[#0D9488]" />
+                          <Check className="w-3.5 h-3.5 text-[#800F35]" />
                         ) : (
                           <Copy className="w-3 h-3 opacity-45" />
                         )}
@@ -185,8 +185,8 @@ export function ThesaurusLookupTool({ mode }: ThesaurusLookupToolProps) {
             </div>
           )}
 
-          <div className="space-y-2 pt-2 border-t border-[#102A43]/8 dark:border-white/8">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400">
+          <div className="space-y-2 pt-2 border-t border-[#252832]/8 dark:border-white/8">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#69717D] dark:text-slate-400">
               All Related {mode === 'synonym' ? 'Synonyms' : 'Antonyms'} (Click to copy)
             </p>
             <div className="flex flex-wrap gap-2">
@@ -195,16 +195,16 @@ export function ThesaurusLookupTool({ mode }: ThesaurusLookupToolProps) {
                   key={w}
                   type="button"
                   onClick={() => copySingle(w)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#102A38] border border-[#102A43]/12 dark:border-white/12 text-sm font-medium text-[#172B3A] dark:text-slate-100 hover:border-[#0D9488] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#24131C] border border-[#252832]/12 dark:border-white/12 text-sm font-medium text-[#252832] dark:text-slate-100 hover:border-[#800F35] transition-colors cursor-pointer"
                 >
                   <span>{w}</span>
-                  {copiedWord === w && <Check className="w-3.5 h-3.5 text-[#0D9488]" />}
+                  {copiedWord === w && <Check className="w-3.5 h-3.5 text-[#800F35]" />}
                 </button>
               ))}
             </div>
           </div>
 
-          <p className="text-xs text-[#64748B] dark:text-slate-400">
+          <p className="text-xs text-[#69717D] dark:text-slate-400">
             Source: {result.source}
           </p>
         </div>

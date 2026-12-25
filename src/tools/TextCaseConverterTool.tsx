@@ -30,8 +30,8 @@ export function TextCaseConverterTool() {
             onClick={() => setActiveCase(mode.id)}
             className={`px-3 py-3 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center cursor-pointer ${
               activeCase === mode.id
-                ? 'bg-[#0D9488] text-white border-[#0D9488] shadow-xs'
-                : 'bg-[#F0FDFA] dark:bg-[#081B25] text-[#102A43] dark:text-slate-200 border-[#102A43]/12 dark:border-white/12 hover:border-[#0D9488]'
+                ? 'bg-[#800F35] text-white border-[#800F35] shadow-xs'
+                : 'bg-[#FFF7E8] dark:bg-[#160D12] text-[#252832] dark:text-slate-200 border-[#252832]/12 dark:border-white/12 hover:border-[#800F35]'
             }`}
           >
             {mode.label}
@@ -44,7 +44,7 @@ export function TextCaseConverterTool() {
           <div className="flex items-center justify-between mb-1.5">
             <label
               htmlFor="case-input"
-              className="text-xs font-semibold text-[#64748B] dark:text-slate-400"
+              className="text-xs font-semibold text-[#69717D] dark:text-slate-400"
             >
               Original Text
             </label>
@@ -53,7 +53,7 @@ export function TextCaseConverterTool() {
               onClick={() =>
                 setInput('break language barriers with free online language tools. practice daily and improve your english writing!')
               }
-              className="text-xs font-semibold text-[#0D9488] dark:text-[#14B8A6] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#800F35] dark:text-[#E5A900] hover:underline cursor-pointer"
             >
               Load Sample
             </button>
@@ -64,9 +64,9 @@ export function TextCaseConverterTool() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Paste or type text here to convert its capitalization..."
-            className="w-full rounded-xl bg-[#F0FDFA]/60 dark:bg-[#081B25] border border-[#102A43]/15 dark:border-white/15 p-4 text-sm sm:text-base text-[#172B3A] dark:text-white focus:outline-none focus:border-[#0D9488]"
+            className="w-full rounded-xl bg-[#FFF7E8]/60 dark:bg-[#160D12] border border-[#252832]/15 dark:border-white/15 p-4 text-sm sm:text-base text-[#252832] dark:text-white focus:outline-none focus:border-[#800F35]"
           />
-          <div className="mt-2 flex items-center justify-between text-xs text-[#64748B] dark:text-slate-400 tabular-nums">
+          <div className="mt-2 flex items-center justify-between text-xs text-[#69717D] dark:text-slate-400 tabular-nums">
             <span>{input.length} chars · {wordCount} words</span>
             <button
               type="button"
@@ -82,7 +82,7 @@ export function TextCaseConverterTool() {
 
         <div className="flex flex-col">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-xs font-semibold text-[#64748B] dark:text-slate-400">
+            <span className="text-xs font-semibold text-[#69717D] dark:text-slate-400">
               Converted Output ({CASE_MODES.find((m) => m.id === activeCase)?.label})
             </span>
           </div>
@@ -92,7 +92,7 @@ export function TextCaseConverterTool() {
             value={converted}
             placeholder="Converted text will appear immediately..."
             aria-label="Converted text output"
-            className="w-full rounded-xl bg-[#F0FDFA] dark:bg-[#081B25] border border-[#0D9488]/25 p-4 text-sm sm:text-base text-[#102A43] dark:text-white focus:outline-none"
+            className="w-full rounded-xl bg-[#FFF7E8] dark:bg-[#160D12] border border-[#800F35]/25 p-4 text-sm sm:text-base text-[#252832] dark:text-white focus:outline-none"
           />
           <div className="mt-2.5 flex justify-end">
             <CopyButton text={converted} label="Copy Converted Text" disabled={!converted} size="sm" />

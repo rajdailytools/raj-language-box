@@ -61,7 +61,7 @@ export function RewriteParaphraseTool({ mode }: RewriteParaphraseToolProps) {
       {/* Style Selector Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-[#64748B] dark:text-slate-400 mr-1">
+          <span className="text-xs font-semibold text-[#69717D] dark:text-slate-400 mr-1">
             {mode === 'sentence' ? 'Rewriting Style:' : 'Paraphrasing Style:'}
           </span>
           {styles.map((item) => (
@@ -71,8 +71,8 @@ export function RewriteParaphraseTool({ mode }: RewriteParaphraseToolProps) {
               onClick={() => setStyle(item.id)}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 style === item.id
-                  ? 'bg-[#0D9488] text-white'
-                  : 'bg-[#F0FDFA] dark:bg-[#081B25] text-[#172B3A] dark:text-slate-300 border border-[#102A43]/10 dark:border-white/10 hover:border-[#0D9488]'
+                  ? 'bg-[#800F35] text-white'
+                  : 'bg-[#FFF7E8] dark:bg-[#160D12] text-[#252832] dark:text-slate-300 border border-[#252832]/10 dark:border-white/10 hover:border-[#800F35]'
               }`}
             >
               {item.label}
@@ -86,7 +86,7 @@ export function RewriteParaphraseTool({ mode }: RewriteParaphraseToolProps) {
             setText(SAMPLE_TEXT[mode]);
             setResult(null);
           }}
-          className="text-xs font-semibold text-[#0D9488] dark:text-[#14B8A6] hover:underline cursor-pointer"
+          className="text-xs font-semibold text-[#800F35] dark:text-[#E5A900] hover:underline cursor-pointer"
         >
           Load Sample {mode === 'sentence' ? 'Sentence' : 'Passage'}
         </button>
@@ -97,7 +97,7 @@ export function RewriteParaphraseTool({ mode }: RewriteParaphraseToolProps) {
         <div className="flex flex-col">
           <label
             htmlFor="rewrite-input"
-            className="text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1.5"
+            className="text-xs font-semibold text-[#69717D] dark:text-slate-400 mb-1.5"
           >
             {mode === 'sentence' ? 'Original Sentence' : 'Original Text'}
           </label>
@@ -111,9 +111,9 @@ export function RewriteParaphraseTool({ mode }: RewriteParaphraseToolProps) {
                 ? 'Enter a sentence you would like to rewrite...'
                 : 'Paste a paragraph you would like to paraphrase...'
             }
-            className="w-full rounded-xl bg-[#F0FDFA]/60 dark:bg-[#081B25] border border-[#102A43]/15 dark:border-white/15 p-4 text-sm sm:text-base text-[#172B3A] dark:text-white placeholder:text-[#64748B] focus:outline-none focus:border-[#0D9488]"
+            className="w-full rounded-xl bg-[#FFF7E8]/60 dark:bg-[#160D12] border border-[#252832]/15 dark:border-white/15 p-4 text-sm sm:text-base text-[#252832] dark:text-white placeholder:text-[#69717D] focus:outline-none focus:border-[#800F35]"
           />
-          <div className="mt-2 flex items-center justify-between text-xs text-[#64748B] dark:text-slate-400 tabular-nums">
+          <div className="mt-2 flex items-center justify-between text-xs text-[#69717D] dark:text-slate-400 tabular-nums">
             <span>{inputWords} words · {text.length} chars</span>
             <button
               type="button"
@@ -132,11 +132,11 @@ export function RewriteParaphraseTool({ mode }: RewriteParaphraseToolProps) {
 
         <div className="flex flex-col">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-xs font-semibold text-[#64748B] dark:text-slate-400">
+            <span className="text-xs font-semibold text-[#69717D] dark:text-slate-400">
               {mode === 'sentence' ? 'Rewritten Result' : 'Paraphrased Output'}
             </span>
             {result && (
-              <span className="text-xs font-medium text-[#0D9488] dark:text-[#14B8A6] tabular-nums">
+              <span className="text-xs font-medium text-[#800F35] dark:text-[#E5A900] tabular-nums">
                 {outputWords} words
               </span>
             )}
@@ -144,10 +144,10 @@ export function RewriteParaphraseTool({ mode }: RewriteParaphraseToolProps) {
 
           <div
             aria-live="polite"
-            className="flex-1 min-h-[160px] rounded-xl bg-[#F0FDFA] dark:bg-[#081B25] border border-[#102A43]/12 dark:border-white/12 p-4 flex flex-col justify-between"
+            className="flex-1 min-h-[160px] rounded-xl bg-[#FFF7E8] dark:bg-[#160D12] border border-[#252832]/12 dark:border-white/12 p-4 flex flex-col justify-between"
           >
             {loading ? (
-              <div className="flex-1 flex items-center justify-center gap-2 text-[#0D9488] py-8">
+              <div className="flex-1 flex items-center justify-center gap-2 text-[#800F35] py-8">
                 <Loader2 className="w-5 h-5 animate-spin" />
                 <span className="text-sm font-medium">
                   {mode === 'sentence' ? 'Rewriting sentence...' : 'Paraphrasing passage...'}
@@ -155,21 +155,21 @@ export function RewriteParaphraseTool({ mode }: RewriteParaphraseToolProps) {
               </div>
             ) : result ? (
               <div className="space-y-4">
-                <p className="text-sm sm:text-base text-[#102A43] dark:text-white leading-relaxed whitespace-pre-wrap">
+                <p className="text-sm sm:text-base text-[#252832] dark:text-white leading-relaxed whitespace-pre-wrap">
                   {result.primary}
                 </p>
 
                 {result.alternatives.length > 0 && (
-                  <div className="pt-3 border-t border-[#102A43]/10 dark:border-white/10 space-y-2.5">
-                    <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">
+                  <div className="pt-3 border-t border-[#252832]/10 dark:border-white/10 space-y-2.5">
+                    <p className="text-xs font-semibold text-[#69717D] dark:text-slate-400">
                       Alternative Variations
                     </p>
                     {result.alternatives.map((alt, i) => (
                       <div
                         key={i}
-                        className="rounded-lg bg-white dark:bg-[#102A38] border border-[#102A43]/8 dark:border-white/8 p-3 flex items-start justify-between gap-3"
+                        className="rounded-lg bg-white dark:bg-[#24131C] border border-[#252832]/8 dark:border-white/8 p-3 flex items-start justify-between gap-3"
                       >
-                        <p className="text-xs sm:text-sm text-[#172B3A] dark:text-slate-200 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-[#252832] dark:text-slate-200 leading-relaxed">
                           {alt}
                         </p>
                         <CopyButton text={alt} label="Copy" size="sm" />
@@ -179,14 +179,14 @@ export function RewriteParaphraseTool({ mode }: RewriteParaphraseToolProps) {
                 )}
               </div>
             ) : (
-              <p className="text-sm text-[#64748B] dark:text-slate-400">
+              <p className="text-sm text-[#69717D] dark:text-slate-400">
                 Choose a style and click{' '}
                 {mode === 'sentence' ? 'Rewrite Sentence' : 'Paraphrase Text'} to generate suggestions.
               </p>
             )}
 
-            <div className="mt-4 pt-3 border-t border-[#102A43]/8 dark:border-white/8 flex items-center justify-between gap-2">
-              <span className="text-xs text-[#64748B] dark:text-slate-400 truncate">
+            <div className="mt-4 pt-3 border-t border-[#252832]/8 dark:border-white/8 flex items-center justify-between gap-2">
+              <span className="text-xs text-[#69717D] dark:text-slate-400 truncate">
                 {result ? `Mode: ${result.provider}` : 'Ready'}
               </span>
               <CopyButton
@@ -205,7 +205,7 @@ export function RewriteParaphraseTool({ mode }: RewriteParaphraseToolProps) {
           type="button"
           onClick={handleRun}
           disabled={loading || !text.trim()}
-          className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] disabled:opacity-50 text-white text-sm font-semibold transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#800F35] hover:bg-[#570D28] disabled:opacity-50 text-white text-sm font-semibold transition-colors cursor-pointer"
         >
           {loading ? (
             <Loader2 className="w-4 h-4 animate-spin" />

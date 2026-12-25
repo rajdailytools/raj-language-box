@@ -39,42 +39,35 @@ export function ContactPage() {
         ]}
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-14 space-y-8">
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-xs sm:text-sm text-[#64748B] dark:text-slate-400"
+          className="flex items-center gap-1.5 text-xs sm:text-sm text-[#69717D] dark:text-[#B5A5AC]"
         >
-          <Link to="/" className="hover:text-[#0D9488]">
+          <Link to="/" className="hover:text-[#800F35] dark:hover:text-[#F2C14E]">
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="font-semibold text-[#102A43] dark:text-white">Contact Us</span>
+          <span className="font-bold text-[#252832] dark:text-[#FFF7E8]">Contact Us</span>
         </nav>
 
-        <header className="space-y-3">
-          <p className="text-xs font-semibold text-[#0D9488] dark:text-[#14B8A6]">
+        <header className="space-y-2.5">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-[#800F35] dark:text-[#F2C14E]">
             RajLanguageBox · RajToolBox Network
           </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#102A43] dark:text-white">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#252832] dark:text-[#FFF7E8]">
             Contact Us
           </h1>
-          <p className="text-sm sm:text-base text-[#64748B] dark:text-slate-300 max-w-2xl leading-relaxed">
-            Have a suggestion for a new language utility, spotted a dictionary or verb rule to
-            refine, or want to connect with the RajToolBox Network? Use the form below.
+          <p className="text-sm sm:text-base text-[#69717D] dark:text-[#C8BBC0] max-w-2xl leading-relaxed">
+            Have a suggestion for a new language utility, spotted a dictionary or verb rule to refine, or want to connect with the RajToolBox Network? Use the form below.
           </p>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <form
-            onSubmit={handleSubmit}
-            className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#102A38] border border-[#102A43]/10 dark:border-white/10 p-6 sm:p-8 space-y-5"
-          >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
+          <form onSubmit={handleSubmit} className="lg:col-span-7 card-cream-3d rounded-3xl p-6 sm:p-8 space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label
-                  htmlFor="contact-name"
-                  className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1.5"
-                >
+                <label htmlFor="contact-name" className="block text-xs font-bold text-[#69717D] dark:text-[#B5A5AC] mb-1.5">
                   Full Name *
                 </label>
                 <input
@@ -83,15 +76,12 @@ export function ContactPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
-                  className="w-full h-11 px-3.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#081B25] border border-[#102A43]/15 dark:border-white/15 text-sm text-[#172B3A] dark:text-white focus:outline-none focus:border-[#0D9488]"
+                  className="w-full h-11 px-3.5 rounded-xl bg-white dark:bg-[#160D12] border border-[#E7DDE0] dark:border-white/15 text-sm text-[#252832] dark:text-white focus:outline-none focus:border-[#E5A900]"
                 />
               </div>
 
               <div>
-                <label
-                  htmlFor="contact-email"
-                  className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1.5"
-                >
+                <label htmlFor="contact-email" className="block text-xs font-bold text-[#69717D] dark:text-[#B5A5AC] mb-1.5">
                   Email Address *
                 </label>
                 <input
@@ -100,16 +90,13 @@ export function ContactPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full h-11 px-3.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#081B25] border border-[#102A43]/15 dark:border-white/15 text-sm text-[#172B3A] dark:text-white focus:outline-none focus:border-[#0D9488]"
+                  className="w-full h-11 px-3.5 rounded-xl bg-white dark:bg-[#160D12] border border-[#E7DDE0] dark:border-white/15 text-sm text-[#252832] dark:text-white focus:outline-none focus:border-[#E5A900]"
                 />
               </div>
             </div>
 
             <div>
-              <label
-                htmlFor="contact-subject"
-                className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1.5"
-              >
+              <label htmlFor="contact-subject" className="block text-xs font-bold text-[#69717D] dark:text-[#B5A5AC] mb-1.5">
                 Subject
               </label>
               <input
@@ -118,15 +105,12 @@ export function ContactPage() {
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="Tool feedback, feature request, or general inquiry"
-                className="w-full h-11 px-3.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#081B25] border border-[#102A43]/15 dark:border-white/15 text-sm text-[#172B3A] dark:text-white focus:outline-none focus:border-[#0D9488]"
+                className="w-full h-11 px-3.5 rounded-xl bg-white dark:bg-[#160D12] border border-[#E7DDE0] dark:border-white/15 text-sm text-[#252832] dark:text-white focus:outline-none focus:border-[#E5A900]"
               />
             </div>
 
             <div>
-              <label
-                htmlFor="contact-message"
-                className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1.5"
-              >
+              <label htmlFor="contact-message" className="block text-xs font-bold text-[#69717D] dark:text-[#B5A5AC] mb-1.5">
                 Message *
               </label>
               <textarea
@@ -135,31 +119,29 @@ export function ContactPage() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Share your feedback or question..."
-                className="w-full p-3.5 rounded-xl bg-[#F0FDFA]/60 dark:bg-[#081B25] border border-[#102A43]/15 dark:border-white/15 text-sm text-[#172B3A] dark:text-white focus:outline-none focus:border-[#0D9488]"
+                className="w-full p-3.5 rounded-xl bg-white dark:bg-[#160D12] border border-[#E7DDE0] dark:border-white/15 text-sm text-[#252832] dark:text-white focus:outline-none focus:border-[#E5A900]"
               />
             </div>
 
-            {error && <p className="text-xs font-semibold text-[#EA5E54]">{error}</p>}
+            {error && <p className="text-xs font-bold text-[#B91C1C] dark:text-[#FCA5A5]">{error}</p>}
 
             {validatedPreview && (
               <div
                 role="status"
-                className="rounded-xl bg-[#F0FDFA] dark:bg-[#081B25] border border-[#0D9488]/30 p-4 text-xs sm:text-sm text-[#102A43] dark:text-slate-100 space-y-1.5"
+                className="rounded-2xl bg-[#FFF7E8] dark:bg-[#160D12] border border-[#E5A900]/45 p-4 text-xs sm:text-sm space-y-1.5"
               >
-                <p className="font-bold text-[#0D9488] dark:text-[#14B8A6]">
+                <p className="font-extrabold text-[#800F35] dark:text-[#F2C14E]">
                   Form Validated — Email Backend Not Yet Connected
                 </p>
-                <p className="text-[#64748B] dark:text-slate-300 leading-relaxed">
-                  Your message was validated locally, <strong>not transmitted</strong>, because no
-                  email delivery backend is currently configured on this deployment. Connect a
-                  provider (see the setup guide on the right) to enable real inbox delivery.
+                <p className="text-[#69717D] dark:text-[#C8BBC0] leading-relaxed">
+                  Your message was validated locally, <strong>not transmitted</strong>, because no email delivery backend is currently configured on this deployment.
                 </p>
               </div>
             )}
 
             <button
               type="submit"
-              className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 h-11 px-6 rounded-full btn-burgundy-3d text-sm font-extrabold cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span>Validate &amp; Preview Submission</span>
@@ -167,59 +149,39 @@ export function ContactPage() {
           </form>
 
           <aside className="lg:col-span-5 space-y-5">
-            <div className="rounded-2xl bg-white dark:bg-[#102A38] border border-[#102A43]/10 dark:border-white/10 p-6 space-y-3">
-              <div className="flex items-center gap-2.5 text-[#0D9488] dark:text-[#14B8A6]">
+            <div className="card-cream-3d rounded-3xl p-6 space-y-3">
+              <div className="flex items-center gap-2.5 text-[#800F35] dark:text-[#F2C14E]">
                 <Mail className="w-5 h-5" />
-                <h2 className="text-base font-bold text-[#102A43] dark:text-white">
+                <h2 className="text-base font-extrabold text-[#252832] dark:text-[#FFF7E8]">
                   Platform Details
                 </h2>
               </div>
               <dl className="space-y-2 text-sm">
                 <div>
-                  <dt className="text-xs text-[#64748B] dark:text-slate-400">Website</dt>
-                  <dd className="font-semibold text-[#102A43] dark:text-white">
-                    https://rajlanguagebox.online
-                  </dd>
+                  <dt className="text-xs text-[#69717D] dark:text-[#B5A5AC]">Website</dt>
+                  <dd className="font-bold text-[#252832] dark:text-white">https://rajlanguagebox.online</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-[#64748B] dark:text-slate-400">Founder</dt>
-                  <dd className="font-semibold text-[#102A43] dark:text-white">
-                    Raj Singh Sengar
-                  </dd>
+                  <dt className="text-xs text-[#69717D] dark:text-[#B5A5AC]">Founder</dt>
+                  <dd className="font-bold text-[#252832] dark:text-white">Raj Singh Sengar</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-[#64748B] dark:text-slate-400">Parent Network</dt>
-                  <dd className="font-semibold text-[#102A43] dark:text-white">
-                    RajToolBox Network
-                  </dd>
+                  <dt className="text-xs text-[#69717D] dark:text-[#B5A5AC]">Parent Network</dt>
+                  <dd className="font-bold text-[#252832] dark:text-white">RajToolBox Network</dd>
                 </div>
               </dl>
             </div>
 
-            <div className="rounded-2xl bg-[#F0FDFA] dark:bg-[#102A38] border border-[#0D9488]/20 dark:border-white/10 p-6 space-y-3">
-              <div className="flex items-center gap-2 text-[#0D9488] dark:text-[#14B8A6]">
+            <div className="rounded-3xl bg-[#FFF7E8] dark:bg-[#24131C] border border-[#E7DDE0] dark:border-white/10 p-6 space-y-3">
+              <div className="flex items-center gap-2 text-[#800F35] dark:text-[#F2C14E]">
                 <Info className="w-5 h-5 shrink-0" />
-                <h2 className="text-base font-bold text-[#102A43] dark:text-white">
+                <h2 className="text-base font-extrabold text-[#252832] dark:text-[#FFF7E8]">
                   Connecting a Real Email Service
                 </h2>
               </div>
-              <p className="text-xs sm:text-sm text-[#64748B] dark:text-slate-300 leading-relaxed">
-                To deliver form submissions to your inbox in production (Vercel or Node.js):
+              <p className="text-xs sm:text-sm text-[#69717D] dark:text-[#C8BBC0] leading-relaxed">
+                To deliver form submissions to your inbox in production, connect Formspree, Web3Forms, or a serverless Resend/Nodemailer route via <code className="font-mono text-xs">/api/contact</code> using server-only environment variables.
               </p>
-              <ol className="text-xs sm:text-sm text-[#172B3A] dark:text-slate-200 space-y-2 list-decimal pl-4">
-                <li>
-                  Create a form endpoint with <strong>Formspree</strong>, <strong>Web3Forms</strong>,
-                  or a serverless function using <strong>Resend</strong> / <strong>Nodemailer</strong>.
-                </li>
-                <li>
-                  Store any private API keys strictly in server environment variables (never inside
-                  client-side Vite variables).
-                </li>
-                <li>
-                  Replace the local validation handler in <code className="font-mono text-xs">ContactPage.tsx</code> with a{' '}
-                  <code className="font-mono text-xs">fetch('/api/contact', {'{ method: "POST" }'})</code> request.
-                </li>
-              </ol>
             </div>
           </aside>
         </div>

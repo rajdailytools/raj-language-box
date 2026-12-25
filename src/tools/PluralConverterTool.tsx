@@ -25,18 +25,18 @@ export function PluralConverterTool() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[#64748B] dark:text-slate-400 font-medium">Load examples:</span>
+          <span className="text-[#69717D] dark:text-slate-400 font-medium">Load examples:</span>
           <button
             type="button"
             onClick={() => setInput(SAMPLE_WORDS[0])}
-            className="px-3 py-1.5 rounded-lg bg-[#F0FDFA] dark:bg-[#081B25] border border-[#0D9488]/20 text-[#0D9488] dark:text-[#14B8A6] hover:bg-[#0D9488] hover:text-white font-medium transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#FFF7E8] dark:bg-[#160D12] border border-[#800F35]/20 text-[#800F35] dark:text-[#E5A900] hover:bg-[#800F35] hover:text-white font-medium transition-colors cursor-pointer"
           >
             Mixed Irregulars
           </button>
           <button
             type="button"
             onClick={() => setInput(SAMPLE_WORDS[1])}
-            className="px-3 py-1.5 rounded-lg bg-[#F0FDFA] dark:bg-[#081B25] border border-[#0D9488]/20 text-[#0D9488] dark:text-[#14B8A6] hover:bg-[#0D9488] hover:text-white font-medium transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#FFF7E8] dark:bg-[#160D12] border border-[#800F35]/20 text-[#800F35] dark:text-[#E5A900] hover:bg-[#800F35] hover:text-white font-medium transition-colors cursor-pointer"
           >
             Latin, Greek &amp; -f Rules
           </button>
@@ -46,7 +46,7 @@ export function PluralConverterTool() {
           type="button"
           onClick={() => setInput('')}
           disabled={!input}
-          className="inline-flex items-center gap-1 font-semibold text-[#64748B] hover:text-[#EA5E54] disabled:opacity-40 cursor-pointer"
+          className="inline-flex items-center gap-1 font-semibold text-[#69717D] hover:text-[#EA5E54] disabled:opacity-40 cursor-pointer"
         >
           <Trash2 className="w-3.5 h-3.5" />
           <span>Clear</span>
@@ -56,7 +56,7 @@ export function PluralConverterTool() {
       <div>
         <label
           htmlFor="plural-input"
-          className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1.5"
+          className="block text-xs font-semibold text-[#69717D] dark:text-slate-400 mb-1.5"
         >
           Enter Singular English Noun(s) (comma or new-line separated)
         </label>
@@ -66,41 +66,41 @@ export function PluralConverterTool() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="e.g., child, city, leaf, box, mouse, analysis..."
-          className="w-full rounded-xl bg-[#F0FDFA]/60 dark:bg-[#081B25] border border-[#102A43]/15 dark:border-white/15 p-4 text-sm sm:text-base text-[#172B3A] dark:text-white focus:outline-none focus:border-[#0D9488]"
+          className="w-full rounded-xl bg-[#FFF7E8]/60 dark:bg-[#160D12] border border-[#252832]/15 dark:border-white/15 p-4 text-sm sm:text-base text-[#252832] dark:text-white focus:outline-none focus:border-[#800F35]"
         />
       </div>
 
       {results.length > 0 && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="text-sm font-bold text-[#102A43] dark:text-white tabular-nums">
+            <h3 className="text-sm font-bold text-[#252832] dark:text-white tabular-nums">
               Conversion Results ({results.length} {results.length === 1 ? 'word' : 'words'})
             </h3>
             <CopyButton text={copyPayload} label="Copy All Results" size="sm" />
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-[#102A43]/10 dark:border-white/10">
+          <div className="overflow-x-auto rounded-2xl border border-[#252832]/10 dark:border-white/10">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#F0FDFA] dark:bg-[#081B25] text-xs font-bold text-[#64748B] dark:text-slate-400 border-b border-[#102A43]/10 dark:border-white/10">
+                <tr className="bg-[#FFF7E8] dark:bg-[#160D12] text-xs font-bold text-[#69717D] dark:text-slate-400 border-b border-[#252832]/10 dark:border-white/10">
                   <th className="py-3 px-4">Singular</th>
                   <th className="py-3 px-4">Plural</th>
                   <th className="py-3 px-4">Applied Rule</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#102A43]/8 dark:divide-white/8 text-sm">
+              <tbody className="divide-y divide-[#252832]/8 dark:divide-white/8 text-sm">
                 {results.map((item, idx) => (
                   <tr
                     key={`${item.singular}-${idx}`}
-                    className="bg-white dark:bg-[#102A38] hover:bg-[#F0FDFA]/40 dark:hover:bg-[#081B25]/50"
+                    className="bg-white dark:bg-[#24131C] hover:bg-[#FFF7E8]/40 dark:hover:bg-[#160D12]/50"
                   >
-                    <td className="py-3.5 px-4 font-semibold text-[#102A43] dark:text-white">
+                    <td className="py-3.5 px-4 font-semibold text-[#252832] dark:text-white">
                       {item.singular}
                     </td>
-                    <td className="py-3.5 px-4 font-bold text-[#0D9488] dark:text-[#14B8A6]">
+                    <td className="py-3.5 px-4 font-bold text-[#800F35] dark:text-[#E5A900]">
                       {item.plural}
                     </td>
-                    <td className="py-3.5 px-4 text-xs sm:text-sm text-[#64748B] dark:text-slate-300">
+                    <td className="py-3.5 px-4 text-xs sm:text-sm text-[#69717D] dark:text-slate-300">
                       {item.rule}
                     </td>
                   </tr>

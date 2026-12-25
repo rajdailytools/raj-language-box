@@ -237,8 +237,8 @@ export function SpeakingPracticePlannerTool() {
   return (
     <div className="space-y-6">
       {/* Honest Scope Disclosure */}
-      <div className="rounded-xl bg-[#F0FDFA] dark:bg-[#081B25] border border-[#0D9488]/20 px-4 py-3 flex items-start gap-2.5 text-xs sm:text-sm text-[#64748B] dark:text-slate-300">
-        <Info className="w-4 h-4 text-[#0D9488] shrink-0 mt-0.5" />
+      <div className="rounded-xl bg-[#FFF7E8] dark:bg-[#160D12] border border-[#800F35]/20 px-4 py-3 flex items-start gap-2.5 text-xs sm:text-sm text-[#69717D] dark:text-slate-300">
+        <Info className="w-4 h-4 text-[#800F35] shrink-0 mt-0.5" />
         <span>
           This tool is a self-guided speaking habit, topic, timer, and weekly streak planner stored locally in your browser. It does not record audio or perform automated pronunciation grading.
         </span>
@@ -246,9 +246,9 @@ export function SpeakingPracticePlannerTool() {
 
       {/* Top Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-2xl bg-[#102A43] text-white p-5 flex flex-col justify-between">
+        <div className="rounded-2xl bg-[#252832] text-white p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#14B8A6]">Today’s Goal Progress</span>
+            <span className="text-xs font-semibold text-[#E5A900]">Today’s Goal Progress</span>
             <span className="text-xs font-mono text-slate-300 tabular-nums">{goalPct}%</span>
           </div>
           <p className="text-3xl font-extrabold mt-2 tabular-nums">
@@ -259,29 +259,29 @@ export function SpeakingPracticePlannerTool() {
           </p>
           <div className="w-full h-2 rounded-full bg-white/15 mt-3 overflow-hidden">
             <div
-              className="h-full bg-[#14B8A6] transition-all duration-300"
+              className="h-full bg-[#E5A900] transition-all duration-300"
               style={{ width: `${goalPct}%` }}
             />
           </div>
         </div>
 
-        <div className="rounded-2xl bg-[#F0FDFA] dark:bg-[#081B25] border border-[#0D9488]/20 p-5 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#64748B] dark:text-slate-400">
+        <div className="rounded-2xl bg-[#FFF7E8] dark:bg-[#160D12] border border-[#800F35]/20 p-5 flex flex-col justify-between">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#69717D] dark:text-slate-400">
             <span>Daily Practice Streak</span>
             <Flame className="w-4 h-4 text-[#FF7A70]" />
           </div>
-          <p className="text-3xl font-extrabold text-[#102A43] dark:text-white mt-2 tabular-nums">
+          <p className="text-3xl font-extrabold text-[#252832] dark:text-white mt-2 tabular-nums">
             {streak} {streak === 1 ? 'Day' : 'Days'}
           </p>
-          <p className="text-xs text-[#64748B] dark:text-slate-400 mt-2">
+          <p className="text-xs text-[#69717D] dark:text-slate-400 mt-2">
             Complete any session today to keep your streak active.
           </p>
         </div>
 
-        <div className="rounded-2xl bg-[#F0FDFA] dark:bg-[#081B25] border border-[#0D9488]/20 p-5 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#64748B] dark:text-slate-400">
+        <div className="rounded-2xl bg-[#FFF7E8] dark:bg-[#160D12] border border-[#800F35]/20 p-5 flex flex-col justify-between">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#69717D] dark:text-slate-400">
             <span>Daily Target (Minutes)</span>
-            <Clock className="w-4 h-4 text-[#0D9488]" />
+            <Clock className="w-4 h-4 text-[#800F35]" />
           </div>
           <div className="flex items-center gap-2 mt-2">
             {[10, 15, 20, 30].map((mins) => (
@@ -291,40 +291,40 @@ export function SpeakingPracticePlannerTool() {
                 onClick={() => setState((prev) => ({ ...prev, dailyGoalMinutes: mins }))}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold tabular-nums transition-colors cursor-pointer ${
                   state.dailyGoalMinutes === mins
-                    ? 'bg-[#0D9488] text-white'
-                    : 'bg-white dark:bg-[#102A38] border border-[#102A43]/12 dark:border-white/12 text-[#102A43] dark:text-white hover:border-[#0D9488]'
+                    ? 'bg-[#800F35] text-white'
+                    : 'bg-white dark:bg-[#24131C] border border-[#252832]/12 dark:border-white/12 text-[#252832] dark:text-white hover:border-[#800F35]'
                 }`}
               >
                 {mins}m
               </button>
             ))}
           </div>
-          <p className="text-xs text-[#64748B] dark:text-slate-400 mt-2 tabular-nums">
-            7-day total: <strong className="text-[#102A43] dark:text-white">{weeklyTotal} mins</strong>
+          <p className="text-xs text-[#69717D] dark:text-slate-400 mt-2 tabular-nums">
+            7-day total: <strong className="text-[#252832] dark:text-white">{weeklyTotal} mins</strong>
           </p>
         </div>
       </div>
 
       {/* Live Session Timer Banner (when active) */}
       {activeTopic && (
-        <div className="rounded-2xl bg-[#0D9488]/10 dark:bg-[#0D9488]/15 border border-[#0D9488]/35 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="rounded-2xl bg-[#800F35]/10 dark:bg-[#800F35]/15 border border-[#800F35]/35 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold text-[#0D9488] dark:text-[#14B8A6]">
+            <p className="text-xs font-semibold text-[#800F35] dark:text-[#E5A900]">
               Active Practice Session · {activeTopic.category}
             </p>
-            <p className="text-sm sm:text-base font-bold text-[#102A43] dark:text-white mt-0.5">
+            <p className="text-sm sm:text-base font-bold text-[#252832] dark:text-white mt-0.5">
               {activeTopic.title}
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <span className="font-mono text-2xl font-extrabold text-[#102A43] dark:text-white tabular-nums">
+            <span className="font-mono text-2xl font-extrabold text-[#252832] dark:text-white tabular-nums">
               {formatTimer(secondsLeft)}
             </span>
             <button
               type="button"
               onClick={() => setTimerRunning((r) => !r)}
               aria-label={timerRunning ? 'Pause timer' : 'Resume timer'}
-              className="h-10 px-4 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-10 px-4 rounded-xl bg-[#800F35] hover:bg-[#570D28] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               {timerRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
               <span>{timerRunning ? 'Pause' : 'Resume'}</span>
@@ -336,7 +336,7 @@ export function SpeakingPracticePlannerTool() {
                 setSecondsLeft(activeTopic.durationMinutes * 60);
               }}
               aria-label="Reset timer"
-              className="h-10 w-10 rounded-xl bg-white dark:bg-[#081B25] border border-[#102A43]/15 dark:border-white/15 flex items-center justify-center text-[#102A43] dark:text-white cursor-pointer"
+              className="h-10 w-10 rounded-xl bg-white dark:bg-[#160D12] border border-[#252832]/15 dark:border-white/15 flex items-center justify-center text-[#252832] dark:text-white cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
@@ -349,16 +349,16 @@ export function SpeakingPracticePlannerTool() {
         <div className="lg:col-span-5 space-y-5">
           <form
             onSubmit={handleAddTopic}
-            className="rounded-2xl bg-[#F0FDFA]/80 dark:bg-[#081B25] border border-[#0D9488]/18 dark:border-white/10 p-5 space-y-4"
+            className="rounded-2xl bg-[#FFF7E8]/80 dark:bg-[#160D12] border border-[#800F35]/18 dark:border-white/10 p-5 space-y-4"
           >
-            <h3 className="text-base font-bold text-[#102A43] dark:text-white">
+            <h3 className="text-base font-bold text-[#252832] dark:text-white">
               Add Practice Topic
             </h3>
 
             <div>
               <label
                 htmlFor="sp-topic"
-                className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1"
+                className="block text-xs font-semibold text-[#69717D] dark:text-slate-400 mb-1"
               >
                 Speaking Topic or Prompt
               </label>
@@ -368,7 +368,7 @@ export function SpeakingPracticePlannerTool() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., Explain my favorite technology project in 3 minutes"
-                className="w-full h-10 px-3.5 rounded-xl bg-white dark:bg-[#102A38] border border-[#102A43]/15 dark:border-white/15 text-sm text-[#172B3A] dark:text-white focus:outline-none focus:border-[#0D9488]"
+                className="w-full h-10 px-3.5 rounded-xl bg-white dark:bg-[#24131C] border border-[#252832]/15 dark:border-white/15 text-sm text-[#252832] dark:text-white focus:outline-none focus:border-[#800F35]"
               />
             </div>
 
@@ -376,7 +376,7 @@ export function SpeakingPracticePlannerTool() {
               <div>
                 <label
                   htmlFor="sp-cat"
-                  className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1"
+                  className="block text-xs font-semibold text-[#69717D] dark:text-slate-400 mb-1"
                 >
                   Category
                 </label>
@@ -384,7 +384,7 @@ export function SpeakingPracticePlannerTool() {
                   id="sp-cat"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full h-10 px-3 rounded-xl bg-white dark:bg-[#102A38] border border-[#102A43]/15 dark:border-white/15 text-sm text-[#172B3A] dark:text-white focus:outline-none focus:border-[#0D9488]"
+                  className="w-full h-10 px-3 rounded-xl bg-white dark:bg-[#24131C] border border-[#252832]/15 dark:border-white/15 text-sm text-[#252832] dark:text-white focus:outline-none focus:border-[#800F35]"
                 >
                   {CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -396,7 +396,7 @@ export function SpeakingPracticePlannerTool() {
               <div>
                 <label
                   htmlFor="sp-duration"
-                  className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1"
+                  className="block text-xs font-semibold text-[#69717D] dark:text-slate-400 mb-1"
                 >
                   Duration (mins)
                 </label>
@@ -407,14 +407,14 @@ export function SpeakingPracticePlannerTool() {
                   max={120}
                   value={duration}
                   onChange={(e) => setDuration(Number(e.target.value))}
-                  className="w-full h-10 px-3 rounded-xl bg-white dark:bg-[#102A38] border border-[#102A43]/15 dark:border-white/15 text-sm text-[#172B3A] dark:text-white tabular-nums focus:outline-none focus:border-[#0D9488]"
+                  className="w-full h-10 px-3 rounded-xl bg-white dark:bg-[#24131C] border border-[#252832]/15 dark:border-white/15 text-sm text-[#252832] dark:text-white tabular-nums focus:outline-none focus:border-[#800F35]"
                 />
               </div>
             </div>
 
             <button
               type="submit"
-              className="inline-flex items-center gap-2 h-10 px-5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 h-10 px-5 rounded-xl bg-[#800F35] hover:bg-[#570D28] text-white text-sm font-semibold transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add Topic</span>
@@ -422,12 +422,12 @@ export function SpeakingPracticePlannerTool() {
           </form>
 
           {/* Weekly Progress Bar Chart */}
-          <div className="rounded-2xl bg-[#F0FDFA]/80 dark:bg-[#081B25] border border-[#102A43]/10 dark:border-white/10 p-5">
+          <div className="rounded-2xl bg-[#FFF7E8]/80 dark:bg-[#160D12] border border-[#252832]/10 dark:border-white/10 p-5">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-sm font-bold text-[#102A43] dark:text-white">
+              <h3 className="text-sm font-bold text-[#252832] dark:text-white">
                 7-Day Weekly Progress
               </h3>
-              <span className="text-xs text-[#64748B] dark:text-slate-400 tabular-nums">
+              <span className="text-xs text-[#69717D] dark:text-slate-400 tabular-nums">
                 Goal: {state.dailyGoalMinutes}m/day
               </span>
             </div>
@@ -439,17 +439,17 @@ export function SpeakingPracticePlannerTool() {
                 const metGoal = mins >= state.dailyGoalMinutes;
                 return (
                   <div key={day.iso} className="flex flex-col items-center gap-1.5 h-full justify-end">
-                    <span className="text-[11px] font-mono text-[#64748B] dark:text-slate-400 tabular-nums">
+                    <span className="text-[11px] font-mono text-[#69717D] dark:text-slate-400 tabular-nums">
                       {mins > 0 ? `${mins}m` : '0'}
                     </span>
                     <div className="w-full flex-1 flex items-end">
                       <div
                         className={`w-full rounded-t-lg transition-all duration-300 ${
                           metGoal
-                            ? 'bg-[#0D9488]'
+                            ? 'bg-[#800F35]'
                             : mins > 0
-                            ? 'bg-[#14B8A6]/70'
-                            : 'bg-[#102A43]/10 dark:bg-white/10'
+                            ? 'bg-[#E5A900]/70'
+                            : 'bg-[#252832]/10 dark:bg-white/10'
                         }`}
                         style={{ height: `${barHeight}%` }}
                       />
@@ -457,8 +457,8 @@ export function SpeakingPracticePlannerTool() {
                     <span
                       className={`text-[11px] font-semibold ${
                         day.iso === today
-                          ? 'text-[#0D9488] dark:text-[#14B8A6]'
-                          : 'text-[#64748B] dark:text-slate-400'
+                          ? 'text-[#800F35] dark:text-[#E5A900]'
+                          : 'text-[#69717D] dark:text-slate-400'
                       }`}
                     >
                       {day.label}
@@ -473,12 +473,12 @@ export function SpeakingPracticePlannerTool() {
         {/* Practice Topics List & Starter Prompts */}
         <div className="lg:col-span-7 space-y-5">
           <div className="space-y-3">
-            <h3 className="text-base font-bold text-[#102A43] dark:text-white">
+            <h3 className="text-base font-bold text-[#252832] dark:text-white">
               Your Speaking Topics ({state.topics.length})
             </h3>
 
             {state.topics.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#102A43]/20 dark:border-white/15 p-8 text-center text-sm text-[#64748B]">
+              <div className="rounded-xl border border-dashed border-[#252832]/20 dark:border-white/15 p-8 text-center text-sm text-[#69717D]">
                 Add a speaking topic on the left or pick a starter prompt below.
               </div>
             ) : (
@@ -489,13 +489,13 @@ export function SpeakingPracticePlannerTool() {
                     key={topic.id}
                     className={`rounded-xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors ${
                       doneToday
-                        ? 'bg-[#0D9488]/8 border-[#0D9488]/35'
-                        : 'bg-[#F0FDFA]/50 dark:bg-[#081B25] border-[#102A43]/10 dark:border-white/10'
+                        ? 'bg-[#800F35]/8 border-[#800F35]/35'
+                        : 'bg-[#FFF7E8]/50 dark:bg-[#160D12] border-[#252832]/10 dark:border-white/10'
                     }`}
                   >
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B] dark:text-slate-400 mb-1">
-                        <span className="font-semibold text-[#0D9488] dark:text-[#14B8A6]">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#69717D] dark:text-slate-400 mb-1">
+                        <span className="font-semibold text-[#800F35] dark:text-[#E5A900]">
                           {topic.category}
                         </span>
                         <span aria-hidden="true">·</span>
@@ -503,11 +503,11 @@ export function SpeakingPracticePlannerTool() {
                         {doneToday && (
                           <>
                             <span aria-hidden="true">·</span>
-                            <span className="font-semibold text-[#0D9488]">Completed today</span>
+                            <span className="font-semibold text-[#800F35]">Completed today</span>
                           </>
                         )}
                       </div>
-                      <p className="text-sm sm:text-base font-semibold text-[#102A43] dark:text-white">
+                      <p className="text-sm sm:text-base font-semibold text-[#252832] dark:text-white">
                         {topic.title}
                       </p>
                     </div>
@@ -516,9 +516,9 @@ export function SpeakingPracticePlannerTool() {
                       <button
                         type="button"
                         onClick={() => startTimerForTopic(topic)}
-                        className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-white dark:bg-[#102A38] border border-[#102A43]/15 dark:border-white/15 text-xs font-semibold text-[#102A43] dark:text-white hover:border-[#0D9488] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-white dark:bg-[#24131C] border border-[#252832]/15 dark:border-white/15 text-xs font-semibold text-[#252832] dark:text-white hover:border-[#800F35] cursor-pointer"
                       >
-                        <Play className="w-3.5 h-3.5 text-[#0D9488]" />
+                        <Play className="w-3.5 h-3.5 text-[#800F35]" />
                         <span>Timer</span>
                       </button>
 
@@ -527,8 +527,8 @@ export function SpeakingPracticePlannerTool() {
                         onClick={() => toggleCompleteToday(topic)}
                         className={`inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                           doneToday
-                            ? 'bg-[#0D9488] text-white'
-                            : 'bg-[#102A43] dark:bg-[#14B8A6] text-white dark:text-[#081B25]'
+                            ? 'bg-[#800F35] text-white'
+                            : 'bg-[#252832] dark:bg-[#E5A900] text-white dark:text-[#160D12]'
                         }`}
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
@@ -539,7 +539,7 @@ export function SpeakingPracticePlannerTool() {
                         type="button"
                         onClick={() => deleteTopic(topic.id)}
                         aria-label={`Delete topic ${topic.title}`}
-                        className="p-2 rounded-lg text-[#64748B] hover:text-[#EA5E54] cursor-pointer"
+                        className="p-2 rounded-lg text-[#69717D] hover:text-[#EA5E54] cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -550,8 +550,8 @@ export function SpeakingPracticePlannerTool() {
             )}
           </div>
 
-          <div className="pt-4 border-t border-[#102A43]/10 dark:border-white/10 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400">
+          <div className="pt-4 border-t border-[#252832]/10 dark:border-white/10 space-y-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#69717D] dark:text-slate-400">
               Curated Speaking Prompts (Click to add)
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -560,12 +560,12 @@ export function SpeakingPracticePlannerTool() {
                   key={idea.title}
                   type="button"
                   onClick={() => addPromptIdea(idea)}
-                  className="p-3.5 rounded-xl bg-white dark:bg-[#081B25] border border-[#102A43]/10 dark:border-white/10 hover:border-[#0D9488] text-left transition-colors cursor-pointer"
+                  className="p-3.5 rounded-xl bg-white dark:bg-[#160D12] border border-[#252832]/10 dark:border-white/10 hover:border-[#800F35] text-left transition-colors cursor-pointer"
                 >
-                  <p className="text-[11px] font-semibold text-[#0D9488] dark:text-[#14B8A6]">
+                  <p className="text-[11px] font-semibold text-[#800F35] dark:text-[#E5A900]">
                     {idea.category} · {idea.durationMinutes} mins
                   </p>
-                  <p className="text-xs sm:text-sm font-medium text-[#102A43] dark:text-slate-100 mt-1 leading-snug">
+                  <p className="text-xs sm:text-sm font-medium text-[#252832] dark:text-slate-100 mt-1 leading-snug">
                     {idea.title}
                   </p>
                 </button>

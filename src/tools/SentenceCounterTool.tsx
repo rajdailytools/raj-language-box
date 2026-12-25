@@ -28,13 +28,13 @@ export function SentenceCounterTool() {
             key={metric.label}
             className={`rounded-2xl p-4 border ${
               metric.highlight
-                ? 'bg-[#0D9488] text-white border-[#0D9488]'
-                : 'bg-[#F0FDFA] dark:bg-[#081B25] text-[#102A43] dark:text-white border-[#102A43]/10 dark:border-white/10'
+                ? 'bg-[#800F35] text-white border-[#800F35]'
+                : 'bg-[#FFF7E8] dark:bg-[#160D12] text-[#252832] dark:text-white border-[#252832]/10 dark:border-white/10'
             }`}
           >
             <p
               className={`text-xs font-semibold ${
-                metric.highlight ? 'text-teal-50' : 'text-[#64748B] dark:text-slate-400'
+                metric.highlight ? 'text-teal-50' : 'text-[#69717D] dark:text-slate-400'
               }`}
             >
               {metric.label}
@@ -47,21 +47,21 @@ export function SentenceCounterTool() {
       </div>
 
       {/* Secondary Stats Bar */}
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#64748B] dark:text-slate-300 bg-[#F0FDFA]/70 dark:bg-[#081B25] border border-[#102A43]/10 dark:border-white/10 rounded-xl px-4 py-3 tabular-nums">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#69717D] dark:text-slate-300 bg-[#FFF7E8]/70 dark:bg-[#160D12] border border-[#252832]/10 dark:border-white/10 rounded-xl px-4 py-3 tabular-nums">
         <span>
-          Characters (no spaces): <strong className="text-[#102A43] dark:text-white">{stats.charactersNoSpaces.toLocaleString()}</strong>
+          Characters (no spaces): <strong className="text-[#252832] dark:text-white">{stats.charactersNoSpaces.toLocaleString()}</strong>
         </span>
         <span aria-hidden="true">·</span>
         <span>
-          Avg. words/sentence: <strong className="text-[#102A43] dark:text-white">{stats.avgWordsPerSentence}</strong>
+          Avg. words/sentence: <strong className="text-[#252832] dark:text-white">{stats.avgWordsPerSentence}</strong>
         </span>
         <span aria-hidden="true">·</span>
         <span>
-          Est. reading time: <strong className="text-[#102A43] dark:text-white">{stats.readingTimeMinutes} min</strong>
+          Est. reading time: <strong className="text-[#252832] dark:text-white">{stats.readingTimeMinutes} min</strong>
         </span>
         <span aria-hidden="true">·</span>
         <span>
-          Est. speaking time: <strong className="text-[#102A43] dark:text-white">{stats.speakingTimeMinutes} min</strong>
+          Est. speaking time: <strong className="text-[#252832] dark:text-white">{stats.speakingTimeMinutes} min</strong>
         </span>
       </div>
 
@@ -69,14 +69,14 @@ export function SentenceCounterTool() {
         <div className="flex items-center justify-between mb-1.5">
           <label
             htmlFor="sentence-counter-input"
-            className="text-xs font-semibold text-[#64748B] dark:text-slate-400"
+            className="text-xs font-semibold text-[#69717D] dark:text-slate-400"
           >
             Paste or Type Your Text
           </label>
           <button
             type="button"
             onClick={() => setText(SAMPLE_PASSAGE)}
-            className="text-xs font-semibold text-[#0D9488] dark:text-[#14B8A6] hover:underline cursor-pointer"
+            className="text-xs font-semibold text-[#800F35] dark:text-[#E5A900] hover:underline cursor-pointer"
           >
             Load Sample Text
           </button>
@@ -88,7 +88,7 @@ export function SentenceCounterTool() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Start typing or paste an essay, email, or article to count sentences, words, characters, and paragraphs in real time..."
-          className="w-full rounded-xl bg-[#F0FDFA]/60 dark:bg-[#081B25] border border-[#102A43]/15 dark:border-white/15 p-4 text-sm sm:text-base text-[#172B3A] dark:text-white placeholder:text-[#64748B] focus:outline-none focus:border-[#0D9488]"
+          className="w-full rounded-xl bg-[#FFF7E8]/60 dark:bg-[#160D12] border border-[#252832]/15 dark:border-white/15 p-4 text-sm sm:text-base text-[#252832] dark:text-white placeholder:text-[#69717D] focus:outline-none focus:border-[#800F35]"
         />
       </div>
 
@@ -99,7 +99,7 @@ export function SentenceCounterTool() {
           type="button"
           onClick={() => setText('')}
           disabled={!text}
-          className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl border border-[#102A43]/15 dark:border-white/15 text-sm font-semibold text-[#64748B] hover:text-[#EA5E54] disabled:opacity-40 cursor-pointer"
+          className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl border border-[#252832]/15 dark:border-white/15 text-sm font-semibold text-[#69717D] hover:text-[#EA5E54] disabled:opacity-40 cursor-pointer"
         >
           <Trash2 className="w-4 h-4" />
           <span>Clear</span>

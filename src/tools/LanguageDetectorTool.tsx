@@ -36,7 +36,7 @@ export function LanguageDetectorTool() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="text-[#64748B] dark:text-slate-400 font-medium">Test sample text:</span>
+        <span className="text-[#69717D] dark:text-slate-400 font-medium">Test sample text:</span>
         {SAMPLE_SNIPPETS.map((sample) => (
           <button
             key={sample.label}
@@ -45,7 +45,7 @@ export function LanguageDetectorTool() {
               setText(sample.text);
               setResult(null);
             }}
-            className="px-3 py-1.5 rounded-lg bg-[#F0FDFA] dark:bg-[#081B25] border border-[#0D9488]/20 text-[#0D9488] dark:text-[#14B8A6] hover:bg-[#0D9488] hover:text-white font-medium transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#FFF7E8] dark:bg-[#160D12] border border-[#800F35]/20 text-[#800F35] dark:text-[#E5A900] hover:bg-[#800F35] hover:text-white font-medium transition-colors cursor-pointer"
           >
             {sample.label}
           </button>
@@ -55,7 +55,7 @@ export function LanguageDetectorTool() {
       <div>
         <label
           htmlFor="detect-input"
-          className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1.5"
+          className="block text-xs font-semibold text-[#69717D] dark:text-slate-400 mb-1.5"
         >
           Text to Identify
         </label>
@@ -65,7 +65,7 @@ export function LanguageDetectorTool() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Paste text in any language (Hindi, English, Spanish, Arabic, Japanese, Tamil, French, etc.)..."
-          className="w-full rounded-xl bg-[#F0FDFA]/60 dark:bg-[#081B25] border border-[#102A43]/15 dark:border-white/15 p-4 text-sm sm:text-base text-[#172B3A] dark:text-white placeholder:text-[#64748B] focus:outline-none focus:border-[#0D9488]"
+          className="w-full rounded-xl bg-[#FFF7E8]/60 dark:bg-[#160D12] border border-[#252832]/15 dark:border-white/15 p-4 text-sm sm:text-base text-[#252832] dark:text-white placeholder:text-[#69717D] focus:outline-none focus:border-[#800F35]"
         />
       </div>
 
@@ -74,7 +74,7 @@ export function LanguageDetectorTool() {
           type="button"
           onClick={handleDetect}
           disabled={loading || !text.trim()}
-          className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] disabled:opacity-50 text-white text-sm font-semibold transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#800F35] hover:bg-[#570D28] disabled:opacity-50 text-white text-sm font-semibold transition-colors cursor-pointer"
         >
           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ScanSearch className="w-4 h-4" />}
           <span>Detect Language</span>
@@ -89,7 +89,7 @@ export function LanguageDetectorTool() {
             setResult(null);
           }}
           disabled={!text && !result}
-          className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl border border-[#102A43]/15 dark:border-white/15 text-sm font-semibold text-[#64748B] hover:text-[#EA5E54] disabled:opacity-40 cursor-pointer"
+          className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl border border-[#252832]/15 dark:border-white/15 text-sm font-semibold text-[#69717D] hover:text-[#EA5E54] disabled:opacity-40 cursor-pointer"
         >
           <Trash2 className="w-4 h-4" />
           <span>Clear</span>
@@ -99,50 +99,50 @@ export function LanguageDetectorTool() {
       {result && (
         <div
           aria-live="polite"
-          className="rounded-2xl bg-[#F0FDFA] dark:bg-[#081B25] border border-[#0D9488]/25 p-5 sm:p-6 space-y-4"
+          className="rounded-2xl bg-[#FFF7E8] dark:bg-[#160D12] border border-[#800F35]/25 p-5 sm:p-6 space-y-4"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <p className="text-xs font-semibold text-[#0D9488] dark:text-[#14B8A6]">
+              <p className="text-xs font-semibold text-[#800F35] dark:text-[#E5A900]">
                 Detected Language
               </p>
-              <h3 className="text-2xl font-extrabold text-[#102A43] dark:text-white mt-0.5">
+              <h3 className="text-2xl font-extrabold text-[#252832] dark:text-white mt-0.5">
                 {result.language}
                 {result.nativeName && result.nativeName !== result.language ? (
-                  <span className="ml-2 text-lg font-semibold text-[#64748B] dark:text-slate-400">
+                  <span className="ml-2 text-lg font-semibold text-[#69717D] dark:text-slate-400">
                     ({result.nativeName})
                   </span>
                 ) : null}
               </h3>
             </div>
-            <span className="text-xs font-medium text-[#64748B] dark:text-slate-400">
+            <span className="text-xs font-medium text-[#69717D] dark:text-slate-400">
               Engine: {result.provider}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#102A43]/10 dark:border-white/10">
-            <div className="p-3.5 rounded-xl bg-white dark:bg-[#102A38] border border-[#102A43]/8 dark:border-white/8">
-              <p className="text-xs text-[#64748B] dark:text-slate-400">ISO 639-1 Code</p>
-              <p className="text-base font-bold font-mono text-[#102A43] dark:text-white mt-0.5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#252832]/10 dark:border-white/10">
+            <div className="p-3.5 rounded-xl bg-white dark:bg-[#24131C] border border-[#252832]/8 dark:border-white/8">
+              <p className="text-xs text-[#69717D] dark:text-slate-400">ISO 639-1 Code</p>
+              <p className="text-base font-bold font-mono text-[#252832] dark:text-white mt-0.5">
                 {result.isoCode}
               </p>
             </div>
-            <div className="p-3.5 rounded-xl bg-white dark:bg-[#102A38] border border-[#102A43]/8 dark:border-white/8">
-              <p className="text-xs text-[#64748B] dark:text-slate-400">Writing Script</p>
-              <p className="text-base font-bold text-[#102A43] dark:text-white mt-0.5">
+            <div className="p-3.5 rounded-xl bg-white dark:bg-[#24131C] border border-[#252832]/8 dark:border-white/8">
+              <p className="text-xs text-[#69717D] dark:text-slate-400">Writing Script</p>
+              <p className="text-base font-bold text-[#252832] dark:text-white mt-0.5">
                 {result.script}
               </p>
             </div>
-            <div className="p-3.5 rounded-xl bg-white dark:bg-[#102A38] border border-[#102A43]/8 dark:border-white/8">
-              <p className="text-xs text-[#64748B] dark:text-slate-400">Confidence</p>
-              <p className="text-base font-bold text-[#102A43] dark:text-white mt-0.5">
+            <div className="p-3.5 rounded-xl bg-white dark:bg-[#24131C] border border-[#252832]/8 dark:border-white/8">
+              <p className="text-xs text-[#69717D] dark:text-slate-400">Confidence</p>
+              <p className="text-base font-bold text-[#252832] dark:text-white mt-0.5">
                 {result.confidenceLabel ? result.confidenceLabel : 'Not scored in local mode'}
               </p>
             </div>
           </div>
 
           {result.notes && (
-            <p className="text-xs sm:text-sm text-[#64748B] dark:text-slate-300">
+            <p className="text-xs sm:text-sm text-[#69717D] dark:text-slate-300">
               {result.notes}
             </p>
           )}

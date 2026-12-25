@@ -53,7 +53,7 @@ export function GrammarCheckerTool() {
       s.flagged ? (
         <mark
           key={i}
-          className="rounded px-1 py-0.5 bg-[#FF7A70]/25 text-[#102A43] dark:text-white underline decoration-[#EA5E54] decoration-wavy underline-offset-2"
+          className="rounded px-1 py-0.5 bg-[#FF7A70]/25 text-[#252832] dark:text-white underline decoration-[#EA5E54] decoration-wavy underline-offset-2"
         >
           {s.text}
         </mark>
@@ -72,11 +72,11 @@ export function GrammarCheckerTool() {
             setText(SAMPLE_DRAFT);
             setResult(null);
           }}
-          className="px-3 py-1.5 rounded-lg bg-[#F0FDFA] dark:bg-[#081B25] border border-[#0D9488]/20 text-[#0D9488] dark:text-[#14B8A6] hover:bg-[#0D9488] hover:text-white font-semibold transition-colors cursor-pointer"
+          className="px-3 py-1.5 rounded-lg bg-[#FFF7E8] dark:bg-[#160D12] border border-[#800F35]/20 text-[#800F35] dark:text-[#E5A900] hover:bg-[#800F35] hover:text-white font-semibold transition-colors cursor-pointer"
         >
           Load Sample Draft with Errors
         </button>
-        <span className="text-[#64748B] dark:text-slate-400 tabular-nums">
+        <span className="text-[#69717D] dark:text-slate-400 tabular-nums">
           {text.length.toLocaleString()} characters
         </span>
       </div>
@@ -84,7 +84,7 @@ export function GrammarCheckerTool() {
       <div>
         <label
           htmlFor="grammar-input"
-          className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1.5"
+          className="block text-xs font-semibold text-[#69717D] dark:text-slate-400 mb-1.5"
         >
           English Text Input
         </label>
@@ -94,7 +94,7 @@ export function GrammarCheckerTool() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Type or paste an English sentence or paragraph to check grammar, spelling, and punctuation..."
-          className="w-full rounded-xl bg-[#F0FDFA]/60 dark:bg-[#081B25] border border-[#102A43]/15 dark:border-white/15 p-4 text-sm sm:text-base text-[#172B3A] dark:text-white placeholder:text-[#64748B] focus:outline-none focus:border-[#0D9488]"
+          className="w-full rounded-xl bg-[#FFF7E8]/60 dark:bg-[#160D12] border border-[#252832]/15 dark:border-white/15 p-4 text-sm sm:text-base text-[#252832] dark:text-white placeholder:text-[#69717D] focus:outline-none focus:border-[#800F35]"
         />
       </div>
 
@@ -103,7 +103,7 @@ export function GrammarCheckerTool() {
           type="button"
           onClick={handleCheck}
           disabled={loading || !text.trim()}
-          className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] disabled:opacity-50 text-white text-sm font-semibold transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#800F35] hover:bg-[#570D28] disabled:opacity-50 text-white text-sm font-semibold transition-colors cursor-pointer"
         >
           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
           <span>Check Grammar</span>
@@ -120,7 +120,7 @@ export function GrammarCheckerTool() {
             setResult(null);
           }}
           disabled={!text && !result}
-          className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl border border-[#102A43]/15 dark:border-white/15 text-sm font-semibold text-[#64748B] hover:text-[#EA5E54] disabled:opacity-40 cursor-pointer"
+          className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl border border-[#252832]/15 dark:border-white/15 text-sm font-semibold text-[#69717D] hover:text-[#EA5E54] disabled:opacity-40 cursor-pointer"
         >
           <Trash2 className="w-4 h-4" />
           <span>Clear</span>
@@ -129,8 +129,8 @@ export function GrammarCheckerTool() {
 
       {result && (
         <div aria-live="polite" className="space-y-5 pt-2">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B] dark:text-slate-300 bg-[#F0FDFA] dark:bg-[#081B25] border border-[#0D9488]/20 rounded-xl px-4 py-2.5">
-            <span className="font-semibold text-[#102A43] dark:text-white">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#69717D] dark:text-slate-300 bg-[#FFF7E8] dark:bg-[#160D12] border border-[#800F35]/20 rounded-xl px-4 py-2.5">
+            <span className="font-semibold text-[#252832] dark:text-white">
               Active Engine: {result.provider}
             </span>
             <span>
@@ -141,54 +141,54 @@ export function GrammarCheckerTool() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div className="rounded-xl bg-[#F0FDFA]/70 dark:bg-[#081B25] border border-[#102A43]/10 dark:border-white/10 p-4">
-              <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-2">
+            <div className="rounded-xl bg-[#FFF7E8]/70 dark:bg-[#160D12] border border-[#252832]/10 dark:border-white/10 p-4">
+              <p className="text-xs font-semibold text-[#69717D] dark:text-slate-400 mb-2">
                 Highlighted Review
               </p>
-              <p className="text-sm sm:text-base text-[#172B3A] dark:text-slate-200 leading-relaxed whitespace-pre-wrap">
+              <p className="text-sm sm:text-base text-[#252832] dark:text-slate-200 leading-relaxed whitespace-pre-wrap">
                 {renderHighlightedOriginal()}
               </p>
             </div>
 
-            <div className="rounded-xl bg-white dark:bg-[#081B25] border border-[#0D9488]/30 p-4 flex flex-col justify-between">
+            <div className="rounded-xl bg-white dark:bg-[#160D12] border border-[#800F35]/30 p-4 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-xs font-semibold text-[#0D9488] dark:text-[#14B8A6]">
+                  <p className="text-xs font-semibold text-[#800F35] dark:text-[#E5A900]">
                     Suggested Corrected Text
                   </p>
                   <button
                     type="button"
                     onClick={() => setText(result.correctedText)}
-                    className="text-xs font-semibold text-[#0D9488] dark:text-[#14B8A6] hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-[#800F35] dark:text-[#E5A900] hover:underline cursor-pointer"
                   >
                     Apply to Editor
                   </button>
                 </div>
-                <p className="text-sm sm:text-base text-[#102A43] dark:text-white leading-relaxed whitespace-pre-wrap">
+                <p className="text-sm sm:text-base text-[#252832] dark:text-white leading-relaxed whitespace-pre-wrap">
                   {result.correctedText}
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-[#102A43]/8 dark:border-white/8 flex justify-end">
+              <div className="mt-4 pt-3 border-t border-[#252832]/8 dark:border-white/8 flex justify-end">
                 <CopyButton text={result.correctedText} label="Copy Corrected" size="sm" />
               </div>
             </div>
           </div>
 
           {result.issues.length === 0 ? (
-            <div className="rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 p-4 flex items-center gap-3 text-sm text-[#102A43] dark:text-white">
-              <CheckCircle2 className="w-5 h-5 text-[#0D9488] shrink-0" />
+            <div className="rounded-xl bg-[#800F35]/10 border border-[#800F35]/25 p-4 flex items-center gap-3 text-sm text-[#252832] dark:text-white">
+              <CheckCircle2 className="w-5 h-5 text-[#800F35] shrink-0" />
               <span>No obvious grammar, spelling, or punctuation issues were detected by the active checker.</span>
             </div>
           ) : (
             <div className="space-y-3">
-              <h3 className="text-sm font-bold text-[#102A43] dark:text-white">
+              <h3 className="text-sm font-bold text-[#252832] dark:text-white">
                 Detailed Suggestions ({result.issues.length})
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {result.issues.map((issue, idx) => (
                   <div
                     key={`${issue.original}-${idx}`}
-                    className="rounded-xl bg-[#F0FDFA]/60 dark:bg-[#081B25] border border-[#102A43]/10 dark:border-white/10 p-4 space-y-1.5"
+                    className="rounded-xl bg-[#FFF7E8]/60 dark:bg-[#160D12] border border-[#252832]/10 dark:border-white/10 p-4 space-y-1.5"
                   >
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="font-semibold capitalize text-[#EA5E54] dark:text-[#FF7A70] inline-flex items-center gap-1">
@@ -196,11 +196,11 @@ export function GrammarCheckerTool() {
                         {issue.type}
                       </span>
                     </div>
-                    <p className="text-sm font-semibold text-[#102A43] dark:text-white">
-                      <span className="line-through text-[#64748B] mr-2">{issue.original}</span>
-                      <span className="text-[#0D9488] dark:text-[#14B8A6]">→ {issue.suggestion}</span>
+                    <p className="text-sm font-semibold text-[#252832] dark:text-white">
+                      <span className="line-through text-[#69717D] mr-2">{issue.original}</span>
+                      <span className="text-[#800F35] dark:text-[#E5A900]">→ {issue.suggestion}</span>
                     </p>
-                    <p className="text-xs text-[#64748B] dark:text-slate-300 leading-relaxed">
+                    <p className="text-xs text-[#69717D] dark:text-slate-300 leading-relaxed">
                       {issue.explanation}
                     </p>
                   </div>

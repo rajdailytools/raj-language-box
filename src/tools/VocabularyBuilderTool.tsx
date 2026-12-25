@@ -182,15 +182,15 @@ export function VocabularyBuilderTool() {
   return (
     <div className="space-y-6">
       {/* Top Bar: Mode Switch & Stats */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#102A43]/10 dark:border-white/10">
-        <div className="inline-flex items-center p-1 rounded-xl bg-[#F0FDFA] dark:bg-[#081B25] border border-[#102A43]/10 dark:border-white/10">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#252832]/10 dark:border-white/10">
+        <div className="inline-flex items-center p-1 rounded-xl bg-[#FFF7E8] dark:bg-[#160D12] border border-[#252832]/10 dark:border-white/10">
           <button
             type="button"
             onClick={() => setMode('list')}
             className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
               mode === 'list'
-                ? 'bg-[#0D9488] text-white'
-                : 'text-[#172B3A] dark:text-slate-300 hover:text-[#0D9488]'
+                ? 'bg-[#800F35] text-white'
+                : 'text-[#252832] dark:text-slate-300 hover:text-[#800F35]'
             }`}
           >
             Word Notebook ({words.length})
@@ -204,8 +204,8 @@ export function VocabularyBuilderTool() {
             }}
             className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
               mode === 'practice'
-                ? 'bg-[#0D9488] text-white'
-                : 'text-[#172B3A] dark:text-slate-300 hover:text-[#0D9488]'
+                ? 'bg-[#800F35] text-white'
+                : 'text-[#252832] dark:text-slate-300 hover:text-[#800F35]'
             }`}
           >
             Flashcard Practice
@@ -213,14 +213,14 @@ export function VocabularyBuilderTool() {
         </div>
 
         <div className="flex items-center gap-4 text-xs sm:text-sm">
-          <span className="text-[#64748B] dark:text-slate-300 tabular-nums">
-            Mastered: <strong className="text-[#0D9488] dark:text-[#14B8A6]">{masteredCount}</strong> / {words.length}
+          <span className="text-[#69717D] dark:text-slate-300 tabular-nums">
+            Mastered: <strong className="text-[#800F35] dark:text-[#E5A900]">{masteredCount}</strong> / {words.length}
           </span>
           <button
             type="button"
             onClick={handleExportCsv}
             disabled={words.length === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#102A43]/15 dark:border-white/15 text-xs font-semibold text-[#102A43] dark:text-slate-200 hover:border-[#0D9488] disabled:opacity-40 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#252832]/15 dark:border-white/15 text-xs font-semibold text-[#252832] dark:text-slate-200 hover:border-[#800F35] disabled:opacity-40 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export CSV</span>
@@ -233,14 +233,14 @@ export function VocabularyBuilderTool() {
           {/* Add / Edit Word Form */}
           <form
             onSubmit={handleSave}
-            className="lg:col-span-5 rounded-2xl bg-[#F0FDFA]/80 dark:bg-[#081B25] border border-[#0D9488]/18 dark:border-white/10 p-5 space-y-4 h-fit"
+            className="lg:col-span-5 rounded-2xl bg-[#FFF7E8]/80 dark:bg-[#160D12] border border-[#800F35]/18 dark:border-white/10 p-5 space-y-4 h-fit"
           >
-            <h3 className="text-base font-bold text-[#102A43] dark:text-white">
+            <h3 className="text-base font-bold text-[#252832] dark:text-white">
               {editingId ? 'Edit Saved Word' : 'Add a New Word'}
             </h3>
 
             <div>
-              <label htmlFor="vb-word" className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+              <label htmlFor="vb-word" className="block text-xs font-semibold text-[#69717D] dark:text-slate-400 mb-1">
                 Word *
               </label>
               <input
@@ -249,19 +249,19 @@ export function VocabularyBuilderTool() {
                 value={word}
                 onChange={(e) => setWord(e.target.value)}
                 placeholder="e.g., Pragmatic"
-                className="w-full h-10 px-3.5 rounded-xl bg-white dark:bg-[#102A38] border border-[#102A43]/15 dark:border-white/15 text-sm text-[#172B3A] dark:text-white focus:outline-none focus:border-[#0D9488]"
+                className="w-full h-10 px-3.5 rounded-xl bg-white dark:bg-[#24131C] border border-[#252832]/15 dark:border-white/15 text-sm text-[#252832] dark:text-white focus:outline-none focus:border-[#800F35]"
               />
             </div>
 
             <div>
-              <label htmlFor="vb-category" className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+              <label htmlFor="vb-category" className="block text-xs font-semibold text-[#69717D] dark:text-slate-400 mb-1">
                 Category
               </label>
               <select
                 id="vb-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full h-10 px-3.5 rounded-xl bg-white dark:bg-[#102A38] border border-[#102A43]/15 dark:border-white/15 text-sm text-[#172B3A] dark:text-white focus:outline-none focus:border-[#0D9488]"
+                className="w-full h-10 px-3.5 rounded-xl bg-white dark:bg-[#24131C] border border-[#252832]/15 dark:border-white/15 text-sm text-[#252832] dark:text-white focus:outline-none focus:border-[#800F35]"
               >
                 {CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -272,7 +272,7 @@ export function VocabularyBuilderTool() {
             </div>
 
             <div>
-              <label htmlFor="vb-meaning" className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+              <label htmlFor="vb-meaning" className="block text-xs font-semibold text-[#69717D] dark:text-slate-400 mb-1">
                 Meaning / Definition *
               </label>
               <textarea
@@ -281,12 +281,12 @@ export function VocabularyBuilderTool() {
                 value={meaning}
                 onChange={(e) => setMeaning(e.target.value)}
                 placeholder="Write a clear, memorable definition..."
-                className="w-full p-3 rounded-xl bg-white dark:bg-[#102A38] border border-[#102A43]/15 dark:border-white/15 text-sm text-[#172B3A] dark:text-white focus:outline-none focus:border-[#0D9488]"
+                className="w-full p-3 rounded-xl bg-white dark:bg-[#24131C] border border-[#252832]/15 dark:border-white/15 text-sm text-[#252832] dark:text-white focus:outline-none focus:border-[#800F35]"
               />
             </div>
 
             <div>
-              <label htmlFor="vb-example" className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+              <label htmlFor="vb-example" className="block text-xs font-semibold text-[#69717D] dark:text-slate-400 mb-1">
                 Example Sentence
               </label>
               <textarea
@@ -295,7 +295,7 @@ export function VocabularyBuilderTool() {
                 value={example}
                 onChange={(e) => setExample(e.target.value)}
                 placeholder="Use the word naturally in a sentence..."
-                className="w-full p-3 rounded-xl bg-white dark:bg-[#102A38] border border-[#102A43]/15 dark:border-white/15 text-sm text-[#172B3A] dark:text-white focus:outline-none focus:border-[#0D9488]"
+                className="w-full p-3 rounded-xl bg-white dark:bg-[#24131C] border border-[#252832]/15 dark:border-white/15 text-sm text-[#252832] dark:text-white focus:outline-none focus:border-[#800F35]"
               />
             </div>
 
@@ -304,7 +304,7 @@ export function VocabularyBuilderTool() {
             <div className="flex items-center gap-2 pt-1">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 h-10 px-5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 h-10 px-5 rounded-xl bg-[#800F35] hover:bg-[#570D28] text-white text-sm font-semibold transition-colors cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>{editingId ? 'Update Word' : 'Save Word'}</span>
@@ -318,7 +318,7 @@ export function VocabularyBuilderTool() {
                     setMeaning('');
                     setExample('');
                   }}
-                  className="h-10 px-4 rounded-xl border border-[#102A43]/15 text-sm font-semibold text-[#64748B] cursor-pointer"
+                  className="h-10 px-4 rounded-xl border border-[#252832]/15 text-sm font-semibold text-[#69717D] cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -330,21 +330,21 @@ export function VocabularyBuilderTool() {
           <div className="lg:col-span-7 space-y-4">
             <div className="flex flex-col sm:flex-row gap-3">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 text-[#0D9488] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#800F35] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search your saved vocabulary..."
                   aria-label="Search saved vocabulary"
-                  className="w-full h-10 pl-10 pr-3 rounded-xl bg-[#F0FDFA]/70 dark:bg-[#081B25] border border-[#102A43]/15 dark:border-white/15 text-sm text-[#172B3A] dark:text-white focus:outline-none focus:border-[#0D9488]"
+                  className="w-full h-10 pl-10 pr-3 rounded-xl bg-[#FFF7E8]/70 dark:bg-[#160D12] border border-[#252832]/15 dark:border-white/15 text-sm text-[#252832] dark:text-white focus:outline-none focus:border-[#800F35]"
                 />
               </div>
               <select
                 value={activeCategory}
                 onChange={(e) => setActiveCategory(e.target.value)}
                 aria-label="Filter vocabulary by category"
-                className="h-10 px-3 rounded-xl bg-[#F0FDFA]/70 dark:bg-[#081B25] border border-[#102A43]/15 dark:border-white/15 text-sm font-medium text-[#102A43] dark:text-white focus:outline-none focus:border-[#0D9488]"
+                className="h-10 px-3 rounded-xl bg-[#FFF7E8]/70 dark:bg-[#160D12] border border-[#252832]/15 dark:border-white/15 text-sm font-medium text-[#252832] dark:text-white focus:outline-none focus:border-[#800F35]"
               >
                 <option value="All">All Categories</option>
                 {CATEGORIES.map((c) => (
@@ -356,12 +356,12 @@ export function VocabularyBuilderTool() {
             </div>
 
             {filteredWords.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#102A43]/20 dark:border-white/15 p-8 text-center">
-                <BookOpen className="w-8 h-8 text-[#0D9488] mx-auto mb-2 opacity-70" />
-                <p className="text-sm font-semibold text-[#102A43] dark:text-white">
+              <div className="rounded-2xl border border-dashed border-[#252832]/20 dark:border-white/15 p-8 text-center">
+                <BookOpen className="w-8 h-8 text-[#800F35] mx-auto mb-2 opacity-70" />
+                <p className="text-sm font-semibold text-[#252832] dark:text-white">
                   No matching words in your list
                 </p>
-                <p className="text-xs text-[#64748B] dark:text-slate-400 mt-1">
+                <p className="text-xs text-[#69717D] dark:text-slate-400 mt-1">
                   Add a new word using the form or clear your search filter.
                 </p>
               </div>
@@ -370,28 +370,28 @@ export function VocabularyBuilderTool() {
                 {filteredWords.map((entry) => (
                   <div
                     key={entry.id}
-                    className="rounded-xl bg-[#F0FDFA]/50 dark:bg-[#081B25] border border-[#102A43]/10 dark:border-white/10 p-4"
+                    className="rounded-xl bg-[#FFF7E8]/50 dark:bg-[#160D12] border border-[#252832]/10 dark:border-white/10 p-4"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <div className="flex flex-wrap items-baseline gap-2">
-                          <h4 className="text-base font-bold text-[#102A43] dark:text-white">
+                          <h4 className="text-base font-bold text-[#252832] dark:text-white">
                             {entry.word}
                           </h4>
-                          <span className="text-xs font-medium text-[#0D9488] dark:text-[#14B8A6]">
+                          <span className="text-xs font-medium text-[#800F35] dark:text-[#E5A900]">
                             · {entry.category}
                           </span>
                           {entry.mastered && (
-                            <span className="text-xs font-semibold text-[#0F766E] dark:text-[#14B8A6]">
+                            <span className="text-xs font-semibold text-[#570D28] dark:text-[#E5A900]">
                               · Mastered
                             </span>
                           )}
                         </div>
-                        <p className="text-sm text-[#172B3A] dark:text-slate-200 mt-1">
+                        <p className="text-sm text-[#252832] dark:text-slate-200 mt-1">
                           {entry.meaning}
                         </p>
                         {entry.example && (
-                          <p className="text-xs text-[#64748B] dark:text-slate-400 italic mt-1.5">
+                          <p className="text-xs text-[#69717D] dark:text-slate-400 italic mt-1.5">
                             "{entry.example}"
                           </p>
                         )}
@@ -405,8 +405,8 @@ export function VocabularyBuilderTool() {
                           aria-label={`Toggle mastered for ${entry.word}`}
                           className={`p-2 rounded-lg transition-colors cursor-pointer ${
                             entry.mastered
-                              ? 'text-[#0D9488] bg-[#0D9488]/10'
-                              : 'text-[#64748B] hover:text-[#0D9488]'
+                              ? 'text-[#800F35] bg-[#800F35]/10'
+                              : 'text-[#69717D] hover:text-[#800F35]'
                           }`}
                         >
                           <CheckCircle2 className="w-4 h-4" />
@@ -416,7 +416,7 @@ export function VocabularyBuilderTool() {
                           onClick={() => handleEdit(entry)}
                           title="Edit word"
                           aria-label={`Edit ${entry.word}`}
-                          className="p-2 rounded-lg text-[#64748B] hover:text-[#102A43] dark:hover:text-white cursor-pointer"
+                          className="p-2 rounded-lg text-[#69717D] hover:text-[#252832] dark:hover:text-white cursor-pointer"
                         >
                           <Edit3 className="w-4 h-4" />
                         </button>
@@ -425,7 +425,7 @@ export function VocabularyBuilderTool() {
                           onClick={() => handleDelete(entry.id)}
                           title="Delete word"
                           aria-label={`Delete ${entry.word}`}
-                          className="p-2 rounded-lg text-[#64748B] hover:text-[#EA5E54] cursor-pointer"
+                          className="p-2 rounded-lg text-[#69717D] hover:text-[#EA5E54] cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -442,13 +442,13 @@ export function VocabularyBuilderTool() {
         <div className="max-w-xl mx-auto py-4 space-y-5">
           {!currentCard ? (
             <div className="text-center py-10">
-              <p className="text-sm font-semibold text-[#102A43] dark:text-white">
+              <p className="text-sm font-semibold text-[#252832] dark:text-white">
                 Add at least one word to begin Flashcard Practice.
               </p>
             </div>
           ) : (
             <>
-              <div className="flex items-center justify-between text-xs font-semibold text-[#64748B] dark:text-slate-400 tabular-nums">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#69717D] dark:text-slate-400 tabular-nums">
                 <span>
                   Card {safeIndex + 1} of {practicePool.length} · {currentCard.category}
                 </span>
@@ -465,22 +465,22 @@ export function VocabularyBuilderTool() {
                     setRevealed((r) => !r);
                   }
                 }}
-                className="min-h-[240px] rounded-2xl bg-[#F0FDFA] dark:bg-[#081B25] border-2 border-[#0D9488]/30 p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-all hover:border-[#0D9488]"
+                className="min-h-[240px] rounded-2xl bg-[#FFF7E8] dark:bg-[#160D12] border-2 border-[#800F35]/30 p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-all hover:border-[#800F35]"
               >
-                <p className="text-xs font-semibold text-[#0D9488] dark:text-[#14B8A6] mb-2">
+                <p className="text-xs font-semibold text-[#800F35] dark:text-[#E5A900] mb-2">
                   {revealed ? 'Definition & Example' : 'Click card to reveal meaning'}
                 </p>
-                <h3 className="text-3xl font-extrabold text-[#102A43] dark:text-white">
+                <h3 className="text-3xl font-extrabold text-[#252832] dark:text-white">
                   {currentCard.word}
                 </h3>
 
                 {revealed && (
-                  <div className="mt-5 pt-5 border-t border-[#102A43]/10 dark:border-white/10 space-y-2 w-full">
-                    <p className="text-base text-[#172B3A] dark:text-slate-100 font-medium">
+                  <div className="mt-5 pt-5 border-t border-[#252832]/10 dark:border-white/10 space-y-2 w-full">
+                    <p className="text-base text-[#252832] dark:text-slate-100 font-medium">
                       {currentCard.meaning}
                     </p>
                     {currentCard.example && (
-                      <p className="text-sm text-[#64748B] dark:text-slate-400 italic">
+                      <p className="text-sm text-[#69717D] dark:text-slate-400 italic">
                         "{currentCard.example}"
                       </p>
                     )}
@@ -494,8 +494,8 @@ export function VocabularyBuilderTool() {
                   onClick={() => toggleMastered(currentCard.id)}
                   className={`inline-flex items-center gap-2 h-10 px-4 rounded-xl text-sm font-semibold border transition-colors cursor-pointer ${
                     currentCard.mastered
-                      ? 'bg-[#0D9488] text-white border-[#0D9488]'
-                      : 'bg-white dark:bg-[#081B25] text-[#102A43] dark:text-white border-[#102A43]/15 dark:border-white/15 hover:border-[#0D9488]'
+                      ? 'bg-[#800F35] text-white border-[#800F35]'
+                      : 'bg-white dark:bg-[#160D12] text-[#252832] dark:text-white border-[#252832]/15 dark:border-white/15 hover:border-[#800F35]'
                   }`}
                 >
                   <CheckCircle2 className="w-4 h-4" />
@@ -509,7 +509,7 @@ export function VocabularyBuilderTool() {
                       setRevealed(false);
                       setCardIndex((prev) => (prev - 1 + practicePool.length) % practicePool.length);
                     }}
-                    className="h-10 px-4 rounded-xl border border-[#102A43]/15 dark:border-white/15 text-sm font-semibold text-[#102A43] dark:text-white hover:border-[#0D9488] cursor-pointer"
+                    className="h-10 px-4 rounded-xl border border-[#252832]/15 dark:border-white/15 text-sm font-semibold text-[#252832] dark:text-white hover:border-[#800F35] cursor-pointer"
                   >
                     Previous
                   </button>
@@ -519,7 +519,7 @@ export function VocabularyBuilderTool() {
                       setRevealed(false);
                       setCardIndex((prev) => (prev + 1) % practicePool.length);
                     }}
-                    className="h-10 px-5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-semibold cursor-pointer"
+                    className="h-10 px-5 rounded-xl bg-[#800F35] hover:bg-[#570D28] text-white text-sm font-semibold cursor-pointer"
                   >
                     Next Word
                   </button>
@@ -530,7 +530,7 @@ export function VocabularyBuilderTool() {
                       setRevealed(false);
                     }}
                     aria-label="Restart flashcard deck"
-                    className="h-10 w-10 rounded-xl border border-[#102A43]/15 dark:border-white/15 flex items-center justify-center text-[#64748B] hover:text-[#0D9488] cursor-pointer"
+                    className="h-10 w-10 rounded-xl border border-[#252832]/15 dark:border-white/15 flex items-center justify-center text-[#69717D] hover:text-[#800F35] cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" />
                   </button>

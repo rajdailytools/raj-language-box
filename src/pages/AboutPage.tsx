@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, ChevronRight, Globe, ShieldCheck } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
+import { TOOL_CATEGORIES, TOOLS_CATALOG } from '../data/toolsCatalog';
+import { COUNTRIES } from '../data/countriesData';
 
 const ABOUT_IMG = '/src/assets/images/about_language_workspace_1796713599428.jpg';
 
@@ -12,7 +14,7 @@ export function AboutPage() {
     <>
       <SeoHead
         title="About Us – RajLanguageBox | RajToolBox Network"
-        description="Learn about RajLanguageBox, founded by Raj Singh Sengar as part of the RajToolBox Network to offer free online translation, grammar, vocabulary, and text tools."
+        description={`Learn about RajLanguageBox, founded by Raj Singh Sengar as part of the RajToolBox Network, offering ${TOOLS_CATALOG.length} free language tools across ${TOOL_CATEGORIES.length} categories.`}
         path="/about"
         breadcrumbs={[
           { name: 'Home', path: '/' },
@@ -20,33 +22,31 @@ export function AboutPage() {
         ]}
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-12">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-14 space-y-10">
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-xs sm:text-sm text-[#64748B] dark:text-slate-400"
+          className="flex items-center gap-1.5 text-xs sm:text-sm text-[#69717D] dark:text-[#B5A5AC]"
         >
-          <Link to="/" className="hover:text-[#0D9488]">
+          <Link to="/" className="hover:text-[#800F35] dark:hover:text-[#F2C14E]">
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="font-semibold text-[#102A43] dark:text-white">About Us</span>
+          <span className="font-bold text-[#252832] dark:text-[#FFF7E8]">About Us</span>
         </nav>
 
-        <header className="space-y-4">
-          <p className="text-xs font-semibold text-[#0D9488] dark:text-[#14B8A6]">
+        <header className="space-y-3">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-[#800F35] dark:text-[#F2C14E]">
             RajToolBox Network · Founded by Raj Singh Sengar
           </p>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#102A43] dark:text-white leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#252832] dark:text-[#FFF7E8] leading-tight">
             About RajLanguageBox
           </h1>
-          <p className="text-base sm:text-lg text-[#64748B] dark:text-slate-300 leading-relaxed max-w-3xl">
-            RajLanguageBox is an online language and text utilities platform, part of RajToolBox
-            Network. It provides useful translation, grammar, vocabulary and language learning
-            tools.
+          <p className="text-base sm:text-lg text-[#69717D] dark:text-[#C8BBC0] leading-relaxed max-w-3xl">
+            RajLanguageBox is a tools-only international language learning and text utilities platform under the RajToolBox Network. We publish {TOOLS_CATALOG.length} practical utilities across {TOOL_CATEGORIES.length} categories and {COUNTRIES.length} country hubs.
           </p>
         </header>
 
-        <div className="rounded-3xl overflow-hidden border border-[#102A43]/10 dark:border-white/10 aspect-video bg-white dark:bg-[#102A38]">
+        <div className="rounded-3xl overflow-hidden border border-[#E7DDE0] dark:border-white/10 aspect-video bg-[#FFF7E8] dark:bg-[#24131C]">
           {!imgFailed ? (
             <img
               src={ABOUT_IMG}
@@ -56,75 +56,64 @@ export function AboutPage() {
               className="w-full h-full object-cover"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#102A43] to-[#0D9488] text-white">
-              <BookOpen className="w-14 h-14 opacity-85" />
+            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#570D28] via-[#800F35] to-[#E5A900] text-white">
+              <BookOpen className="w-14 h-14 opacity-90" />
             </div>
           )}
         </div>
 
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="rounded-2xl bg-white dark:bg-[#102A38] border border-[#102A43]/10 dark:border-white/10 p-6 space-y-2.5">
-            <Globe className="w-6 h-6 text-[#0D9488] dark:text-[#14B8A6]" />
-            <h2 className="text-lg font-bold text-[#102A43] dark:text-white">Our Mission</h2>
-            <p className="text-sm text-[#64748B] dark:text-slate-300 leading-relaxed">
-              Make everyday language work—whether English-to-Hindi translation, verb conjugation,
-              vocabulary study, or readability checks—clear, fast, and accessible on any screen.
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="card-cream-3d rounded-3xl p-6 space-y-2.5">
+            <Globe className="w-6 h-6 text-[#800F35] dark:text-[#F2C14E]" />
+            <h2 className="text-lg font-extrabold text-[#252832] dark:text-[#FFF7E8]">Our Mission</h2>
+            <p className="text-sm text-[#69717D] dark:text-[#C8BBC0] leading-relaxed">
+              Make everyday language work—translation, grammar, vocabulary, pronunciation, speaking practice, and writing—fast, accessible, and distraction-free on every device.
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white dark:bg-[#102A38] border border-[#102A43]/10 dark:border-white/10 p-6 space-y-2.5">
-            <BookOpen className="w-6 h-6 text-[#0D9488] dark:text-[#14B8A6]" />
-            <h2 className="text-lg font-bold text-[#102A43] dark:text-white">Honest Architecture</h2>
-            <p className="text-sm text-[#64748B] dark:text-slate-300 leading-relaxed">
-              Tools built on local algorithms and curated linguistic datasets run right inside your
-              browser, while server-assisted tools clearly identify when an external provider is
-              required.
+          <div className="card-cream-3d rounded-3xl p-6 space-y-2.5">
+            <BookOpen className="w-6 h-6 text-[#E5A900]" />
+            <h2 className="text-lg font-extrabold text-[#252832] dark:text-[#FFF7E8]">Honest Tools</h2>
+            <p className="text-sm text-[#69717D] dark:text-[#C8BBC0] leading-relaxed">
+              Local algorithms run instantaneously inside your browser, while server-assisted translation or grammar tools clearly disclose provider availability.
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white dark:bg-[#102A38] border border-[#102A43]/10 dark:border-white/10 p-6 space-y-2.5">
-            <ShieldCheck className="w-6 h-6 text-[#0D9488] dark:text-[#14B8A6]" />
-            <h2 className="text-lg font-bold text-[#102A43] dark:text-white">Founder &amp; Network</h2>
-            <p className="text-sm text-[#64748B] dark:text-slate-300 leading-relaxed">
-              Founded by <strong className="text-[#102A43] dark:text-white">Raj Singh Sengar</strong>{' '}
-              as a dedicated language member of the{' '}
-              <strong className="text-[#102A43] dark:text-white">RajToolBox Network</strong>,
-              hosted at <span className="font-mono text-xs">rajlanguagebox.online</span>.
+          <div className="card-cream-3d rounded-3xl p-6 space-y-2.5">
+            <ShieldCheck className="w-6 h-6 text-[#800F35] dark:text-[#F2C14E]" />
+            <h2 className="text-lg font-extrabold text-[#252832] dark:text-[#FFF7E8]">Founder &amp; Network</h2>
+            <p className="text-sm text-[#69717D] dark:text-[#C8BBC0] leading-relaxed">
+              Founded by <strong className="text-[#252832] dark:text-white">Raj Singh Sengar</strong> inside the{' '}
+              <strong className="text-[#252832] dark:text-white">RajToolBox Network</strong> at{' '}
+              <span className="font-mono text-xs">rajlanguagebox.online</span>.
             </p>
           </div>
         </section>
 
-        <section className="rounded-2xl bg-white dark:bg-[#102A38] border border-[#102A43]/10 dark:border-white/10 p-6 sm:p-8 space-y-4">
-          <h2 className="text-xl font-bold text-[#102A43] dark:text-white">
-            External Providers &amp; Local Tools Breakdown
+        <section className="card-cream-3d rounded-3xl p-6 sm:p-8 space-y-4">
+          <h2 className="text-xl font-extrabold text-[#252832] dark:text-[#FFF7E8]">
+            Tools-Only Platform Breakdown
           </h2>
-          <p className="text-sm text-[#64748B] dark:text-slate-300 leading-relaxed">
-            For complete transparency:
+          <p className="text-sm text-[#69717D] dark:text-[#C8BBC0] leading-relaxed">
+            RajLanguageBox does not host a blog or filler article publishing system. Every page focuses directly on helping learners use working tools:
           </p>
-          <ul className="space-y-2.5 text-sm text-[#172B3A] dark:text-slate-200 list-disc pl-5">
+          <ul className="space-y-2.5 text-sm text-[#252832] dark:text-[#EAE1E4] list-disc pl-5">
             <li>
-              <strong>100% Browser-Local Tools:</strong> Vocabulary Builder, English Vocabulary
-              Quiz, Plural Converter, Verb Forms Finder, Sentence Counter, Text Case Converter,
-              Reading Level Checker, and English Speaking Practice Planner.
+              <strong>Instant Browser-Local Tools:</strong> Vocabulary Builder, Quizzes, Spelling &amp; Punctuation Checkers, Plural Converter, Verb Forms Finder, Counters, Planners, Speaking Prompts, Word Finder, and Script Comparator.
             </li>
             <li>
-              <strong>Dictionary &amp; Thesaurus Tools:</strong> Word Meaning Finder, Synonym
-              Finder, and Antonym Finder query genuine public dictionary/Datamuse datasets backed by
-              a curated built-in offline dataset.
+              <strong>Browser Speech Utilities:</strong> Pronunciation Practice Tool, Text to Speech Reader, and Speech to Text Converter powered by your browser’s Web Speech API.
             </li>
             <li>
-              <strong>Server-Assisted Tools:</strong> Text Translator, English to Hindi Translator,
-              Hindi to English Translator, Language Detector, English Grammar Checker, Sentence
-              Rewriter, and Text Paraphraser connect to secure server-side routes when configured,
-              and provide honest local fallbacks or clear configuration notices otherwise.
+              <strong>Server-Assisted &amp; Dictionary Tools:</strong> Translators, Grammar Checker, Sentence Rewriter, Text Paraphraser, and Dictionary/Thesaurus tools connect to configured backend routes or public lexical datasets with honest fallbacks.
             </li>
           </ul>
           <div className="pt-3">
             <Link
               to="/tools"
-              className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-2 h-11 px-6 rounded-full btn-mustard-3d text-sm font-extrabold"
             >
-              <span>Explore All 18 Tools</span>
+              <span>Explore All {TOOLS_CATALOG.length} Tools</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

@@ -58,9 +58,9 @@ export function VocabularyQuizTool() {
   return (
     <div className="space-y-6">
       {/* Difficulty & Category Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#102A43]/10 dark:border-white/10">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#252832]/10 dark:border-white/10">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-[#64748B] dark:text-slate-400 mr-1">
+          <span className="text-xs font-semibold text-[#69717D] dark:text-slate-400 mr-1">
             Level:
           </span>
           {(['beginner', 'intermediate', 'advanced', 'all'] as const).map((lvl) => (
@@ -70,8 +70,8 @@ export function VocabularyQuizTool() {
               onClick={() => resetQuiz(lvl, category)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition-colors cursor-pointer ${
                 difficulty === lvl
-                  ? 'bg-[#0D9488] text-white'
-                  : 'bg-[#F0FDFA] dark:bg-[#081B25] text-[#172B3A] dark:text-slate-300 border border-[#102A43]/10 dark:border-white/10 hover:border-[#0D9488]'
+                  ? 'bg-[#800F35] text-white'
+                  : 'bg-[#FFF7E8] dark:bg-[#160D12] text-[#252832] dark:text-slate-300 border border-[#252832]/10 dark:border-white/10 hover:border-[#800F35]'
               }`}
             >
               {lvl === 'all' ? 'All Levels' : lvl}
@@ -80,7 +80,7 @@ export function VocabularyQuizTool() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-[#64748B] dark:text-slate-400 mr-1">
+          <span className="text-xs font-semibold text-[#69717D] dark:text-slate-400 mr-1">
             Focus:
           </span>
           {(['all', 'meaning', 'synonym', 'antonym'] as const).map((cat) => (
@@ -90,8 +90,8 @@ export function VocabularyQuizTool() {
               onClick={() => resetQuiz(difficulty, cat)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition-colors cursor-pointer ${
                 category === cat
-                  ? 'bg-[#102A43] dark:bg-[#14B8A6] text-white dark:text-[#081B25]'
-                  : 'bg-[#F0FDFA] dark:bg-[#081B25] text-[#172B3A] dark:text-slate-300 border border-[#102A43]/10 dark:border-white/10 hover:border-[#0D9488]'
+                  ? 'bg-[#252832] dark:bg-[#E5A900] text-white dark:text-[#160D12]'
+                  : 'bg-[#FFF7E8] dark:bg-[#160D12] text-[#252832] dark:text-slate-300 border border-[#252832]/10 dark:border-white/10 hover:border-[#800F35]'
               }`}
             >
               {cat === 'all' ? 'Mixed' : `${cat}s`}
@@ -101,21 +101,21 @@ export function VocabularyQuizTool() {
       </div>
 
       {questions.length === 0 ? (
-        <p className="text-sm text-[#64748B]">No questions match this filter combination.</p>
+        <p className="text-sm text-[#69717D]">No questions match this filter combination.</p>
       ) : finished ? (
         /* Quiz Summary Screen */
         <div className="space-y-6">
-          <div className="rounded-2xl bg-[#F0FDFA] dark:bg-[#081B25] border border-[#0D9488]/25 p-6 sm:p-8 text-center">
-            <div className="w-14 h-14 rounded-2xl bg-[#0D9488] text-white flex items-center justify-center mx-auto mb-4">
+          <div className="rounded-2xl bg-[#FFF7E8] dark:bg-[#160D12] border border-[#800F35]/25 p-6 sm:p-8 text-center">
+            <div className="w-14 h-14 rounded-2xl bg-[#800F35] text-white flex items-center justify-center mx-auto mb-4">
               <Trophy className="w-7 h-7" />
             </div>
-            <p className="text-xs font-semibold text-[#0D9488] dark:text-[#14B8A6]">
+            <p className="text-xs font-semibold text-[#800F35] dark:text-[#E5A900]">
               Quiz Completed
             </p>
-            <h3 className="text-3xl font-extrabold text-[#102A43] dark:text-white mt-1 tabular-nums">
+            <h3 className="text-3xl font-extrabold text-[#252832] dark:text-white mt-1 tabular-nums">
               {score} / {questions.length} Correct ({percentage}%)
             </h3>
-            <p className="text-sm text-[#64748B] dark:text-slate-300 mt-2 max-w-md mx-auto">
+            <p className="text-sm text-[#69717D] dark:text-slate-300 mt-2 max-w-md mx-auto">
               {percentage >= 80
                 ? 'Strong command of these vocabulary terms. Try stepping up to the next difficulty tier.'
                 : percentage >= 50
@@ -125,7 +125,7 @@ export function VocabularyQuizTool() {
             <button
               type="button"
               onClick={() => resetQuiz()}
-              className="mt-5 inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-semibold transition-colors cursor-pointer"
+              className="mt-5 inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#800F35] hover:bg-[#570D28] text-white text-sm font-semibold transition-colors cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Restart Quiz</span>
@@ -133,7 +133,7 @@ export function VocabularyQuizTool() {
           </div>
 
           <div className="space-y-3">
-            <h4 className="text-sm font-bold text-[#102A43] dark:text-white">
+            <h4 className="text-sm font-bold text-[#252832] dark:text-white">
               Answer Review
             </h4>
             {questions.map((q, idx) => {
@@ -142,25 +142,25 @@ export function VocabularyQuizTool() {
               return (
                 <div
                   key={q.id}
-                  className="rounded-xl bg-[#F0FDFA]/50 dark:bg-[#081B25] border border-[#102A43]/10 dark:border-white/10 p-4"
+                  className="rounded-xl bg-[#FFF7E8]/50 dark:bg-[#160D12] border border-[#252832]/10 dark:border-white/10 p-4"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <p className="text-sm font-bold text-[#102A43] dark:text-white">
+                    <p className="text-sm font-bold text-[#252832] dark:text-white">
                       {idx + 1}. {q.prompt}
                     </p>
                     <span
                       className={`text-xs font-semibold shrink-0 inline-flex items-center gap-1 ${
-                        isRight ? 'text-[#0D9488]' : 'text-[#EA5E54]'
+                        isRight ? 'text-[#800F35]' : 'text-[#EA5E54]'
                       }`}
                     >
                       {isRight ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
                       {isRight ? 'Correct' : 'Missed'}
                     </span>
                   </div>
-                  <p className="text-xs text-[#0D9488] dark:text-[#14B8A6] font-semibold mt-1.5">
+                  <p className="text-xs text-[#800F35] dark:text-[#E5A900] font-semibold mt-1.5">
                     Correct Answer: {q.options[q.correctIndex]}
                   </p>
-                  <p className="text-xs text-[#64748B] dark:text-slate-400 mt-1">
+                  <p className="text-xs text-[#69717D] dark:text-slate-400 mt-1">
                     {q.explanation}
                   </p>
                 </div>
@@ -172,26 +172,26 @@ export function VocabularyQuizTool() {
         /* Active Question View */
         <div className="space-y-5">
           <div className="flex items-center justify-between text-xs sm:text-sm">
-            <span className="font-semibold text-[#64748B] dark:text-slate-400 tabular-nums">
+            <span className="font-semibold text-[#69717D] dark:text-slate-400 tabular-nums">
               Question {currentIdx + 1} of {questions.length} ·{' '}
-              <span className="capitalize text-[#0D9488] dark:text-[#14B8A6]">
+              <span className="capitalize text-[#800F35] dark:text-[#E5A900]">
                 {currentQuestion.difficulty} · {currentQuestion.category}
               </span>
             </span>
-            <span className="font-bold text-[#102A43] dark:text-white tabular-nums">
+            <span className="font-bold text-[#252832] dark:text-white tabular-nums">
               Score: {score}
             </span>
           </div>
 
-          <div className="w-full h-2 rounded-full bg-[#F0FDFA] dark:bg-[#081B25] overflow-hidden border border-[#102A43]/8 dark:border-white/8">
+          <div className="w-full h-2 rounded-full bg-[#FFF7E8] dark:bg-[#160D12] overflow-hidden border border-[#252832]/8 dark:border-white/8">
             <div
-              className="h-full bg-[#0D9488] transition-all duration-200"
+              className="h-full bg-[#800F35] transition-all duration-200"
               style={{ width: `${((currentIdx + (selectedOption !== null ? 1 : 0)) / questions.length) * 100}%` }}
             />
           </div>
 
-          <div className="rounded-2xl bg-[#F0FDFA]/70 dark:bg-[#081B25] border border-[#102A43]/10 dark:border-white/10 p-5 sm:p-6">
-            <h3 className="text-lg sm:text-xl font-bold text-[#102A43] dark:text-white mb-5">
+          <div className="rounded-2xl bg-[#FFF7E8]/70 dark:bg-[#160D12] border border-[#252832]/10 dark:border-white/10 p-5 sm:p-6">
+            <h3 className="text-lg sm:text-xl font-bold text-[#252832] dark:text-white mb-5">
               {currentQuestion.prompt}
             </h3>
 
@@ -200,18 +200,18 @@ export function VocabularyQuizTool() {
                 const isChosen = selectedOption === idx;
                 const isCorrect = idx === currentQuestion.correctIndex;
                 let styleClass =
-                  'bg-white dark:bg-[#102A38] border-[#102A43]/12 dark:border-white/12 text-[#172B3A] dark:text-slate-100 hover:border-[#0D9488]';
+                  'bg-white dark:bg-[#24131C] border-[#252832]/12 dark:border-white/12 text-[#252832] dark:text-slate-100 hover:border-[#800F35]';
 
                 if (selectedOption !== null) {
                   if (isCorrect) {
                     styleClass =
-                      'bg-[#0D9488]/12 border-[#0D9488] text-[#102A43] dark:text-white font-semibold';
+                      'bg-[#800F35]/12 border-[#800F35] text-[#252832] dark:text-white font-semibold';
                   } else if (isChosen && !isCorrect) {
                     styleClass =
-                      'bg-[#FF7A70]/15 border-[#EA5E54] text-[#102A43] dark:text-white';
+                      'bg-[#FF7A70]/15 border-[#EA5E54] text-[#252832] dark:text-white';
                   } else {
                     styleClass =
-                      'bg-white/60 dark:bg-[#102A38]/50 border-[#102A43]/8 dark:border-white/8 text-[#64748B] opacity-75';
+                      'bg-white/60 dark:bg-[#24131C]/50 border-[#252832]/8 dark:border-white/8 text-[#69717D] opacity-75';
                   }
                 }
 
@@ -225,7 +225,7 @@ export function VocabularyQuizTool() {
                   >
                     <span>{opt}</span>
                     {selectedOption !== null && isCorrect && (
-                      <CheckCircle2 className="w-5 h-5 text-[#0D9488] shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[#800F35] shrink-0" />
                     )}
                     {selectedOption !== null && isChosen && !isCorrect && (
                       <XCircle className="w-5 h-5 text-[#EA5E54] shrink-0" />
@@ -236,9 +236,9 @@ export function VocabularyQuizTool() {
             </div>
 
             {selectedOption !== null && (
-              <div className="mt-5 pt-4 border-t border-[#102A43]/10 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <p className="text-sm text-[#172B3A] dark:text-slate-200 leading-relaxed">
-                  <strong className="text-[#0D9488] dark:text-[#14B8A6] mr-1.5">
+              <div className="mt-5 pt-4 border-t border-[#252832]/10 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p className="text-sm text-[#252832] dark:text-slate-200 leading-relaxed">
+                  <strong className="text-[#800F35] dark:text-[#E5A900] mr-1.5">
                     {selectedOption === currentQuestion.correctIndex ? 'Correct:' : 'Explanation:'}
                   </strong>
                   {currentQuestion.explanation}
@@ -246,7 +246,7 @@ export function VocabularyQuizTool() {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="inline-flex items-center gap-2 h-10 px-5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-semibold shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 h-10 px-5 rounded-xl bg-[#800F35] hover:bg-[#570D28] text-white text-sm font-semibold shrink-0 cursor-pointer"
                 >
                   <span>{currentIdx + 1 >= questions.length ? 'View Results' : 'Next Question'}</span>
                   <ArrowRight className="w-4 h-4" />
